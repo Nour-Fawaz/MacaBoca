@@ -29,8 +29,8 @@ export function TranscriptCard({ assessment: a }: Props) {
                 </Text>
               )}
             </Group>
-            <Anchor component={Link} to={`/assessments/${a.id}/safa?mode=full`} size="xs">
-              {a.transcribed ? 'Review in SAFA' : 'Annotate in SAFA'}
+            <Anchor component={Link} to={`/assessments/${a.id}/safa`} size="xs">
+              {a.transcribed ? 'Review in SAFA' : 'Open in SAFA'}
             </Anchor>
           </div>
         </Group>

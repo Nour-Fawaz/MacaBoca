@@ -1,5 +1,5 @@
 import { Badge, Button, Grid, Group, Paper, Stack, Text } from '@mantine/core';
-import { IconCheck, IconFileText, IconScissors, IconWaveSine } from '@tabler/icons-react';
+import { IconCheck, IconFileText, IconWaveSine } from '@tabler/icons-react';
 import { WarningChip } from '@atoms';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -53,21 +53,13 @@ function AssessmentView({ id }: { id?: string }) {
             >
               {a.reviewed ? 'Mark as not reviewed' : 'Mark as reviewed'}
             </Button>
-            {/* workflow b: whole recording */}
+            {/* select step covers both full (b) and partial (c) annotation */}
             <Button
               variant="default"
               leftSection={<IconWaveSine size={14} />}
-              onClick={() => navigate(`/assessments/${a.id}/safa?mode=full`)}
-            >
-              Annotate in SAFA
-            </Button>
-            {/* workflow c: pick parts first */}
-            <Button
-              variant="default"
-              leftSection={<IconScissors size={14} />}
               onClick={() => navigate(`/assessments/${a.id}/safa`)}
             >
-              Refine in SAFA
+              Open in SAFA
             </Button>
             <Button leftSection={<IconFileText size={14} />} onClick={() => navigate(`/assessments/${a.id}/report`)}>
               Generate report
