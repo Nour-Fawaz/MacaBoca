@@ -370,87 +370,71 @@ M11 & EXPO Demonstration & Apr 6 \\
 \end{table}
 
 \section{Proof of Concept Demonstration Plan}
-A high-level overview of our proof of concept demonstration:
+The proof of concept (POC) is a front-end demonstration of the clinician workflow in
+MERLS: how a clinician navigates between pages, what each page displays, and how SAFA
+fits into the workflow. It runs on mock data with no backend. Uploading recordings,
+hosting Whisper, and the transcription pipeline are \textbf{not} part of the POC, and
+changes are kept only in the browser.
+
+The POC demonstrates the following workflow:
 
 \begin{enumerate}
-  \item A patient will have previously recorded a bilingual assessment session on the
-  TeleHealth platform.
-  \item The clinician will log in and select the same patient profile and
-  language assessment session from the patient's history.
-  \item The SAFA interface retrieves a transcript of the recording, divided into
-  time-coded chunks with clinically meaningful markers (e.g., language switches,
-  utterances, and assessment tasks).
-  \item The clinician reviews and annotates the transcript, verifies the markers, and
-  labels key details about the speaker and their performance to support their
-  assessment of the patient's language abilities.
+  \item \textbf{Patients.} After signing in (no real authentication), the clinician
+  searches their patient list and opens a patient's page, which shows their profile,
+  a chart of scores across past assessments, and their assessments and reports.
+  \item \textbf{Assessment overview.} The assessment page shows the recording with
+  question markers, a results summary (score and the number of verified, unverified,
+  and flagged questions), and a list of questions with their results, timestamps, and
+  interference flags. Clicking a timestamp seeks the player.
+  \item \textbf{Question review.} Each question shows the prompt, expected answer, and
+  the child's answer from the transcript. The clinician marks it correct or incorrect,
+  adds notes, verifies it, and moves between questions.
+  \item \textbf{SAFA.} From the assessment, the clinician selects time chunks of the
+  recording, assigns roles to detected speakers, and reviews the time-coded transcript:
+  editing segments, verifying them, and seeking the player by clicking a segment. The
+  transcription step is simulated. Once complete, the clinician returns to the
+  assessment.
+  \item \textbf{Report.} The clinician opens an editable report covering patient
+  background, findings by clinical domain, responses, flagged items, and
+  recommendations. PDF export is not implemented.
 \end{enumerate}
 
-The high-level plan above does not fully address the major risks that could arise
-during the project, but we have identified ways to address these issues.
-
+\subsection*{Risks Addressed by the POC}
 \begin{itemize}
-  \item By failing to properly \textbf{integrate SAFA into the TeleHealth platform},
-  clinicians will have to leave the web platform and transfer files manually
-  to SAFA, defeating one of the project's main purposes. The main concern
-  is that SAFA was built as a local, standalone tool, whereas TeleHealth
-  exists as a prototype web-based platform with its own architecture and design.
-    \begin{itemize}
-      \item To address this, the POC will demonstrate an end-to-end workflow in which
-      clinicians access a patient's recorded assessment session within the TeleHealth
-      platform and use SAFA's core modules. The usability and performance of each
-      module, including chunk editing, video playback, and annotation markers, will
-      be compared with its performance in the standalone SAFA tool to verify successful
-      integration.
-    \end{itemize}
+  \item \textbf{Integrating SAFA into MERLS.} SAFA was built as a standalone desktop
+  tool. If it does not fit into the platform's navigation, clinicians will have to
+  transfer files manually. The POC shows SAFA opened from an assessment, working on
+  that assessment's data, and returning to it when complete.
 
-  \item Another large risk is failing to \textbf{keep the video and transcript synchronized in
-  the browser}. Clinicians might make edits to the wrong sections of the transcript
-  and become confused by the timing. SAFA depends on the video and transcript staying
-  aligned so clinicians can make precise edits. Streaming video over the web can also
-  add delay and buffering that may not occur when running SAFA locally, which could contribute
-  to synchronization issues. This will require extending TeleHealth's Media Processing
-  module to stream video and seek to specific timestamps, rather than loading the full
-  file at once.
-  \begin{itemize}
-    \item To address this, the POC will play a full-length recorded session
-    (at least 10 minutes) and repeatedly jump between sections from the start, middle,
-    and end of the video. We will check that the highlighted chunk matches what is
-    being said and measure the gap between the video's timestamp and the transcript's
-    timestamp. As a tentative target, we can aim to keep this gap under half a second
-    with no noticeable drift throughout the demonstration.
-  \end{itemize}
+  \item \textbf{Showing the right information on each page.} Each page shows a
+  different view of the same assessment. If these views are inconsistent or do not
+  match how clinicians review an assessment, the workflows in the SRS will not be
+  usable. The POC builds every page from one shared data model, which also serves as a
+  draft for the backend, and will be walked through with our supervisor and the
+  research team to gather feedback before Rev~0.
 
-  \item The system may also struggle to properly \textbf{categorize and pre-annotate
-  important parts of the transcript}. If this happens, clinicians may still need to
-  manually search through entire recordings for key moments and markers, reducing the
-  time savings that the transcription and annotation modules are intended to provide.
-  \begin{itemize}
-    \item To address this, the POC will compare the system's automatically generated
-    markers and tags against a manually reviewed sample of the recording. We will
-    measure how accurately the system identifies speaker turns, language changes,
-    assessment tasks, and significant moments, as well as how much time these markers
-    save during clinician annotation.
-  \end{itemize}
-
-  \item Finally, one of the largest risks is failing to \textbf{protect patient data}.
-  Unauthorized users may gain access to assessment videos, transcripts, and annotations.
-  Since these files will live in the clinician's TeleHealth account, unauthorized access
-  could result in a serious security failure and expose sensitive information about
-  children.
-  \begin{itemize}
-    \item To address this, the POC will use TeleHealth's existing authentication to
-    show that a clinician can only access recordings and annotations for their own
-    patients. We will also verify that patient data is encrypted during transmission
-    and stored securely. This will be demonstrated by logging in as a second clinician
-    account and confirming that it cannot view or edit the first clinician's data,
-    including through direct links or API requests.
-  \end{itemize}
+  \item \textbf{Keeping the video and transcript synchronized.} If they drift apart,
+  clinicians may edit the wrong segment. The POC demonstrates the intended interaction
+  (seeking from timestamps and highlighting the segment under the playhead) using a
+  simulated player; measuring real playback delay is deferred until media hosting is
+  in place.
 \end{itemize}
 
-\noindent If the team is unable to make progress on the risks above, it could lead to
-minor or major consequences for the project. Addressing these risks early will help the
-team confirm that the project is feasible and define clear metrics for
-success.
+\subsection*{Risks Deferred Past the POC}
+The following will be addressed during module implementation for Rev~0:
+\begin{itemize}
+  \item \textbf{Transcription pipeline}: uploading recordings and hosting Whisper to
+  produce time-coded transcripts with speaker and language labels in the supported
+  languages.
+  \item \textbf{Automatic markers}: the accuracy of detected speaker turns, language
+  changes, tasks, and interference, which requires real model output.
+  \item \textbf{Patient data protection}: authentication, per-clinician access control,
+  and encryption.
+\end{itemize}
+
+\noindent Failing to make progress on these risks could have minor or major
+consequences for the project, so addressing them early helps the team confirm
+feasibility and define clear metrics for success.
 
 \section{Expected Technology}
 
