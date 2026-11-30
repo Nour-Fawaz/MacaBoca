@@ -1,4 +1,4 @@
-import { Anchor, Badge, Button, Grid, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Badge, Button, Grid, Group, Paper, Stack, Text, Title } from '@mantine/core';
 import { IconCheck, IconX } from '@tabler/icons-react';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -50,6 +50,7 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
           { label: `Question ${q.num}` },
         ]}
         subtitle={`${a.name} · ${formatDate(a.date)}`}
+        rightAlign="bottom"
         right={
           <Group gap="xs">
             <Button variant="default" onClick={() => navigate(`/assessments/${a.id}`)}>
@@ -103,14 +104,9 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
                 title="Mark answer"
                 right={
                   q.verified && (
-                    <Group gap="xs">
-                      <Badge variant="light" tt="none" leftSection={<IconCheck size={12} />}>
-                        Verified
-                      </Badge>
-                      <Anchor size="xs" c="dimmed" onClick={() => set({ verified: false })}>
-                        Undo
-                      </Anchor>
-                    </Group>
+                    <Badge variant="light" tt="none" leftSection={<IconCheck size={12} />}>
+                      Verified
+                    </Badge>
                   )
                 }
               >
