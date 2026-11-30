@@ -28,6 +28,7 @@
 \midrule
 24-09-2026 & All & Added first draft version\\
 28-09-2026 & All & Updated sections and reviewed document\\
+29-11-2026 & Yilin & Updated and assigned team roles (Sections 4, 6), Updated project schedule and milestones (Section 8)\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -63,15 +64,22 @@ Weekly meetings will be held between all members on Wednesday at 6:30PM, ideally
 in person; whether that's on campus or at a team member's home. This
 schedule is flexible to accomodate online meetings, if necessary. Members are expected to have
 read up on all relevant materials and completed any assigned action items from the previous meeting,
-to ensure that meets are productive and efficient. All members are encouraged to chair meetings, and
-meeting minutes will be taken by a designated team member, and shared with the team after each meeting.
+to ensure that meetings are productive and efficient.
 
 Additionally, weekly meetings with the supervisor and other professors involved in the project will be
 held on Fridays, in order to stay on track with requirements and receive
 ongoing guidance throughout our deliverables. Each meeting will be recorded and meeting minutes will
 be taken as well with the same template as general meetings.
-\\
-\\
+
+Meeting responsibilities follow the administrative roles in Table~\ref{TblAdministrativeRoles}:
+
+\begin{itemize}
+    \item \textbf{Team meetings}: chaired by the \textbf{Subject Matter Expert}.
+    \item \textbf{Supervisor meetings}: led by the \textbf{Liaison}.
+    \item \textbf{Minutes}: taken by the \textbf{Coordinator} at all meetings and shared on the Google Drive. The \textbf{Administrator} finalizes action items and task split.
+    \item \textbf{Coverage}: if a member cannot fulfill their role for a meeting, their backup covers it.
+\end{itemize}
+
 \underline{Meeting Minutes/Agenda Template}
 
 \begin{enumerate}
@@ -102,10 +110,23 @@ The following contains the different communication platforms that will be used, 
 
 \section{Team Member Roles}
 
-Team member roles for this project will be divided into technical and administrative roles.
-From the initialization of the project, team members will be assigned all technical roles. This ensures that all members gain experience with development, testing, documentation, research, and review throughout the project. Technical responsibilities will be delegated according to individual tasks requirements, such that each team member may actively learn the skills needed for each technical role.
-\\Next, each team member will initially be assigned one primary administrative role. These assignments are not fixed and may change throughout the project based on workload, individual expertise, and project needs. This structure allows the team to maintain clear ownership of administrative responsibilities while remaining flexible as the project evolves.
-\\\\See Table~\ref{TblTechnicalRoles} and Table~\ref{TblAdministrativeRoles} for each role, its responsibilities, and its corresponding assigned member(s).
+Team member roles for this project are divided into technical and administrative roles, and each
+team member holds exactly one of each.
+
+Technical roles are lead roles rather than exclusive ones. All members will still write code,
+documentation, and tests, and do research, and work will continue to be divided evenly through GitHub
+issues. The lead for each area is responsible for keeping up the team's standard in that area, guiding
+other members when they run into problems, and building deeper expertise over the course of the project.
+
+Administrative roles are each owned by a single member, so that responsibilities such as chairing
+meetings, taking minutes, and submitting deliverables never need to be decided case by case. Each
+administrative role also has a backup who covers it when the primary member is unavailable
+(see Section~4).
+
+Role assignments may be revisited at the start of each term or after a major milestone, based on
+workload and project needs; any change will be recorded in this document's revision history.
+See Table~\ref{TblTechnicalRoles} and Table~\ref{TblAdministrativeRoles} for each role, its
+responsibilities, and its assigned member.
 
 \begin{table}[H]
     \caption{Technical Roles}\label{TblTechnicalRoles}
@@ -113,30 +134,30 @@ From the initialization of the project, team members will be assigned all techni
     \setlength{\tabcolsep}{5pt}
     \begin{tabularx}{\textwidth}{p{3cm} X p{3cm}}
     \toprule
-    \textbf{Technical Role} & \textbf{Responsibilities} & \textbf{Member(s)}\\
+    \textbf{Technical Role} & \textbf{Responsibilities} & \textbf{Lead}\\
     \midrule
 
-    \textbf{Developer}
-    & Implement end-to-end development of project features.
-    & All
+    \textbf{Lead Developer}
+    & Oversee all code entering the codebase to ensure it meets the coding standard (See Section~12). Final approver on code pull requests, maintains the project architecture and CI/CD setup, and helps members with technical blockers across tasks.
+    & Javayria M.
     \\
     \midrule
 
-    \textbf{Documenter}
-    & Contribute to all project documentation. Document code in accordance with the project coding standard (See Section~12).
-    & All
+    \textbf{Lead Documenter}
+    & Own the structure and consistency of all deliverable documents. Make sure each deliverable follows its template and rubric, and that in-code documentation follows the coding standard.
+    & Yilin J.
     \\
     \midrule
 
-    \textbf{Tester\&Reviewer}
-    & Ensure all features are tested and reviewed prior to implementation.
-    & All
+    \textbf{Lead Tester \& Reviewer}
+    & Define the team's testing approach and maintain the test plan. Make sure every feature has tests before merging, and that every pull request is reviewed by at least one member other than its author.
+    & Catherine Y.
     \\
     \midrule
 
-    \textbf{Researcher}
-    & Research domain knowledge and technical concepts required for project tasks. Apply research findings to software design and implementation.
-    & All
+    \textbf{Lead Researcher}
+    & Lead research into domain knowledge (speech annotation, TeleHealth workflows) and technical options. Summarize findings for the team and make sure they are reflected in design decisions.
+    & Nour F.
     \\
 
     \bottomrule
@@ -147,32 +168,36 @@ From the initialization of the project, team members will be assigned all techni
     \caption{Administrative Roles}\label{TblAdministrativeRoles}
     \renewcommand{\arraystretch}{1.1}
     \setlength{\tabcolsep}{5pt}
-    \begin{tabularx}{\textwidth}{p{3cm} X p{3cm}}
+    \begin{tabularx}{\textwidth}{p{3cm} X p{2.2cm} p{2.2cm}}
     \toprule
-    \textbf{Administrative Role} & \textbf{Responsibilities} & \textbf{Member(s)}\\
+    \textbf{Administrative Role} & \textbf{Responsibilities} & \textbf{Member} & \textbf{Backup}\\
     \midrule
 
     \textbf{Liaison}
-    & Act as the primary communicator with professors, supervisors, and peer reviewers. Lead meetings with TAs and other external stakeholders when required.
+    & Act as the primary communicator with professors, supervisors, and peer reviewers. Lead Friday supervisor meetings and meetings with TAs and other external stakeholders.
     & Javayria M.
+    & Catherine Y.
     \\
     \midrule
 
     \textbf{Administrator}
-    & Submits all team deliverables. Verify that required components are included in team documentation.
-    & tbd
+    & Submit all team deliverables. Verify that required components are included in team documentation before each deadline.
+    & Catherine Y.
+    & Yilin J.
     \\
     \midrule
 
     \textbf{Coordinator}
-    & Take meeting notes and record feedback and action items. Ensures all members are assigned an equal task load.
-    & tbd
+    & Take minutes at all internal and supervisor meetings, and record feedback and action items. Make sure all members are assigned an equal task load.
+    & Nour F.
+    & Javayria M.
     \\
     \midrule
 
     \textbf{Subject Matter Expert}
-    & Prepares all meeting agendas. Maintain project resources and bibliography. Primary researcher for required peer review knowledge.
-    & tbd
+    & Chair internal weekly meetings and prepare all meeting agendas. Maintain project resources and bibliography. Primary researcher for required peer review knowledge.
+    & Yilin J.
+    & Nour F.
     \\
 
     \bottomrule
@@ -302,39 +327,41 @@ thorough reviews.
 \noindent\textbf{Project Schedule}
 
 \begin{itemize}
-    \item \textbf{September 28 -- November 19: Requirements}
+    \item \textbf{September 28 -- December 3: Rev -1 \& Proof of Concept}
     \begin{itemize}
-        \item Problem Statement
-        \item Proof of Concept Plan
-        \item Development Plan \& Team Charter
-        \item Requirements Document (SRS)
-        \item Hazard Analysis, V\&V Plan Revision 0
-        \item Design Document Revision -1 with CD-Fall
+        \item Problem Statement, Proof of Concept Plan \& Development Plan
+        \item Requirements Document (SRS) \& Hazard Analysis
+        \item V\&V Plan
+        \item Design Document Rev -1 with CD-Fall
+        \item Team Contribution Survey for POC
+        \item Team Productivity Report for POC
+        \item POC Demonstration
     \end{itemize}
 
-    \item \textbf{January 18 -- January 29: Proof of Concept \& Module Implementation}
+    \item \textbf{December 3 -- February 11: Rev 0 \& Module Implementation}
     \begin{itemize}
-        \item Design Document Revision 0
+        \item Design Document Rev 0
         \item Scheduling constraint requests
         \item Core module implementation
-        \item POC Demonstration
-        \item Team Contribution Survey for Revision 0
-        \item Team Productivity Report for Revision 0
+        \item Team Contribution Survey for Rev 0
+        \item Team Productivity Report for Rev 0
+        \item Rev 0 Demonstration
     \end{itemize}
 
-    \item \textbf{(POC/Rev 0 Demo dates) -- March 8: Integration \& Verification}
+    \item \textbf{February 11 -- March 21: Rev 1 \& Integration and Verification}
     \begin{itemize}
         \item Integration of completed modules
         \item V\&V Report
         \item CD-Winter
+        \item Team Contribution Survey for Rev 1
+        \item Team Productivity Report for Rev 1
+        \item Rev 1 (Final) Demonstration
     \end{itemize}
 
-    \item \textbf{March 8 -- April 6: Finalization \& Expo}
+    \item \textbf{March 21 -- April 6: Finalization \& Expo}
     \begin{itemize}
-        \item Team Contribution Survey for Revision 1
-        \item Team Productivity Report for Revision 1
-        \item Source code and Final Documentation for Revision 1
-        \item Final Demonstration
+        \item Source code and Final Documentation
+        \item Poster and Video
         \item Capstone EXPO
     \end{itemize}
 \end{itemize}
@@ -353,18 +380,23 @@ M1 & Problem Statement, POC Plan, Development Plan, Team Charter & Sep 28 \\
 M1.1 & Peer Review: above & Oct 1 \\
 M2 & SRS + Hazard Analysis & Oct 19 \\
 M2.1 & Peer Review: SRS + Hazard Analysis & Oct 22 \\
-M3 & V\&V Plan Rev 0 & Nov 2 \\
+M3 & V\&V Plan & Nov 2 \\
 M3.1 & Peer Review: V\&V Plan & Nov 5 \\
 M4 & Design Doc Rev -1, CD-Fall & Nov 16 \\
 M4.1 & Peer Review: Design Doc Rev -1 & Nov 19 \\
-M5 & Scheduling constraint requests & Jan 18 \\
-M6 & Module Implementation & Jan 21 \\
-M6.1 & Design Doc peer module reflection & Jan 25 \\
-M7 & Team Contribution Survey + Productivity Report Rev 0 & Jan 29 \\
-M8 & V\&V Report + CD-Winter & Mar 8 \\
-M9 & Team Contribution Survey + Productivity Report Rev 1 & Mar 18 \\
-M10 & Final Documentation (Rev 1) + Source Code & Mar 31 \\
-M11 & EXPO Demonstration & Apr 6 \\
+M5 & Team Contribution Survey + Productivity Report POC & Nov 19 \\
+M6 & POC Demonstration & Dec 3 \\
+M7 & Design Doc Rev 0 + Scheduling constraint requests & Jan 18 \\
+M8 & Module Implementation & Jan 21 \\
+M8.1 & Design Doc peer module reflection & Jan 25 \\
+M9 & Team Contribution Survey + Productivity Report Rev 0 & Jan 29 \\
+M10 & Rev 0 Presentation & Feb 1-11 \\
+M11 & V\&V Report + CD-Winter & Mar 8 \\
+M12 & Team Contribution Survey + Productivity Report Rev 1 & Mar 18 \\
+M13 & Rev 1 (Final) Demonstration & Mar 15-21 \\
+M14 & Final Documentation + Source Code & Mar 31 \\
+M15 & Poster and Video & Mar 31 \\
+M16 & EXPO Demonstration & Apr 6 \\
 \bottomrule
 \end{tabularx}
 \end{table}
