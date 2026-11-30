@@ -15,32 +15,31 @@ export function ReportPage() {
 }
 
 function ReportView({ id }: { id?: string }) {
-  const { findAssessment } = useStore();
+  const { findAssessment, updateAssessment, updateQuestion } = useStore();
   const found = findAssessment(id);
   const report = found && reportFor(found.patient, found.assessment);
 
-  const [saved, setSaved] = useState<ReportDraft>(() => ({
+  // last saved version lives on the assessment; start from defaults the first time
+  const saved: ReportDraft = found?.assessment.report ?? {
     summary: '',
     fluency: report?.fluency ?? '',
     recommendations: report?.recommendations ?? '',
     responses: {},
     results: {},
-    notes: {},
     include: {},
     flags: found?.assessment.questions.filter((q) => q.flag).map((q) => q.num) ?? [],
-  }));
+  };
   const [draft, setDraft] = useState(saved);
   const [editing, setEditing] = useState(false);
-  const [lastSaved, setLastSaved] = useState('2:45 PM');
+  const lastSaved = found?.assessment.reportSavedAt ?? '2:45 PM';
   const [noteFor, setNoteFor] = useState<Question>();
 
   if (!found || !report) return <Text>Report not found.</Text>;
   const { patient, assessment: a } = found;
 
   const save = () => {
-    setSaved(draft);
+    updateAssessment(a.id, { report: draft, reportSavedAt: now() });
     setEditing(false);
-    setLastSaved(now());
   };
   const cancel = () => {
     setDraft(saved);
@@ -101,15 +100,14 @@ function ReportView({ id }: { id?: string }) {
 
       <QuestionNoteDrawer
         question={noteFor}
-        note={noteFor ? (draft.notes[noteFor.num] ?? noteFor.note) : ''}
+        note={noteFor?.note ?? ''}
         include={noteFor ? draft.include[noteFor.num] !== false : true}
         onClose={() => setNoteFor(undefined)}
         onSave={(note, include) => {
-          // notes save right away, even outside edit mode
           const n = noteFor!.num;
-          const apply = (d: ReportDraft) => ({ ...d, notes: { ...d.notes, [n]: note }, include: { ...d.include, [n]: include } });
-          setDraft(apply);
-          setSaved(apply);
+          updateQuestion(a.id, n, { note });
+          setDraft((d) => ({ ...d, include: { ...d.include, [n]: include } }));
+          updateAssessment(a.id, { report: { ...saved, include: { ...saved.include, [n]: include } } });
           setNoteFor(undefined);
         }}
       />

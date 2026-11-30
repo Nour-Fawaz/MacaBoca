@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { Assessment, Patient, Question } from './mock';
+import type { Assessment, Patient, Question, Segment } from './mock';
 
 export type Store = {
   patients: Patient[];
@@ -9,11 +9,12 @@ export type Store = {
   updatePatient: (p: Patient) => void;
   updateAssessment: (id: string, patch: Partial<Assessment>) => void;
   updateQuestion: (assessmentId: string, num: number, patch: Partial<Question>) => void;
+  saveTranscript: (assessmentId: string, segments: Segment[]) => void;
+  resetData: () => void;
 };
 
 export const StoreContext = createContext<Store | null>(null);
 
-// in-memory app state shared by every page, resets on refresh (no backend yet)
 export function useStore() {
   const store = useContext(StoreContext);
   if (!store) throw new Error('useStore must be inside StoreProvider');

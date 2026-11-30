@@ -42,6 +42,7 @@ function AssessmentView({ id }: { id?: string }) {
           { label: a.name },
         ]}
         subtitle={`${formatDate(a.date)} · Overall score ${percent}%`}
+        rightAlign="bottom"
         right={
           <Group gap="xs">
             {/* uc14 */}
@@ -52,6 +53,7 @@ function AssessmentView({ id }: { id?: string }) {
             >
               {a.reviewed ? 'Mark as not reviewed' : 'Mark as reviewed'}
             </Button>
+            {/* select step covers both full (b) and partial (c) annotation */}
             <Button
               variant="default"
               leftSection={<IconWaveSine size={14} />}
@@ -78,7 +80,12 @@ function AssessmentView({ id }: { id?: string }) {
                 label="Assessment recording"
               />
               <TranscriptCard assessment={a} />
-              <NotesCard title="Assessment notes" placeholder="Notes about the assessment" initial={a.notes} />
+              <NotesCard
+                title="Assessment notes"
+                placeholder="Notes about the assessment"
+                initial={a.notes}
+                onSave={(notes) => updateAssessment(a.id, { notes })}
+              />
             </Stack>
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 7 }}>

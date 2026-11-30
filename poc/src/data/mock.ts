@@ -1,4 +1,4 @@
-// fake data until there's a backend
+// mock data
 
 export type Result = 'correct' | 'incorrect' | 'manual';
 export type Role = 'Experimenter' | 'Child' | 'Parent' | 'System' | 'Multiple speakers' | 'Others';
@@ -8,15 +8,26 @@ export type Question = {
   num: number;
   task: string;
   domain: string;
-  start: number; // seconds into the recording
+  start: number;
   prompt: string;
   target: string;
   answer: string;
   result: Result;
-  manual: boolean; // result was set by the clinician
+  autoResult: Result;
+  manual: boolean;
   verified: boolean;
-  flag?: string; // reason it was flagged
+  flag?: string;
   note: string;
+};
+
+export type ReportContent = {
+  summary: string;
+  fluency: string;
+  recommendations: string;
+  responses: Record<number, string>;
+  results: Record<number, Result>;
+  include: Record<number, boolean>;
+  flags: number[];
 };
 
 export type Assessment = {
@@ -32,6 +43,9 @@ export type Assessment = {
   transcribed: boolean;
   notes: string;
   questions: Question[];
+  segments?: Segment[];
+  report?: ReportContent;
+  reportSavedAt?: string;
 };
 
 export type Report = {
@@ -117,6 +131,7 @@ function makeQuestions(score: number, reviewed: boolean): Question[] {
       ...t,
       start: 42 + i * 95,
       result,
+      autoResult: result,
       manual,
       verified: reviewed || ![1, 2, 7, 9].includes(i),
       flag: flags[i],
@@ -322,3 +337,15 @@ export const resultLabel = (q: Question) =>
   q.result === 'manual' ? 'Needs manual evaluation' : `${q.result === 'correct' ? 'Correct' : 'Incorrect'}${q.manual ? ' (manual)' : ''}`;
 
 export const resultColor = (r: Result) => (r === 'correct' ? 'green' : r === 'incorrect' ? 'red' : 'yellow');
+
+// segments whose onset breaks time order with the line before them, id -> message
+export function outOfOrder(segments: Segment[]): Map<string, string> {
+  const bad = new Map<string, string>();
+  segments.forEach((s, i) => {
+    const prev = segments[i - 1];
+    if (!prev || prev.chunk !== s.chunk || s.start >= prev.start) return;
+    bad.set(s.id, `Must be after ${formatTime(prev.start)}`);
+    if (!bad.has(prev.id)) bad.set(prev.id, `Must be before ${formatTime(s.start)}`);
+  });
+  return bad;
+}

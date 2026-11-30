@@ -1,5 +1,7 @@
 import { Stack, Tooltip, UnstyledButton } from '@mantine/core';
-import { IconClipboardText, IconFileText, IconLogout, IconStethoscope, IconUsers, type Icon } from '@tabler/icons-react';
+import { IconCheck, IconClipboardText, IconFileText, IconLogout, IconRefresh, IconStethoscope, IconUsers, type Icon } from '@tabler/icons-react';
+import { useState } from 'react';
+import { useStore } from '../../data/store';
 import { useLocation, useNavigate } from 'react-router';
 import classes from './AppNavbar.module.css';
 
@@ -31,6 +33,15 @@ const links = [
 export function AppNavbar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { resetData } = useStore();
+  const [reset, setReset] = useState(false);
+
+  // demo only: wipe changes saved in this browser back to the mock data
+  const onReset = () => {
+    resetData();
+    setReset(true);
+    setTimeout(() => setReset(false), 2000);
+  };
 
   return (
     <nav className={classes.navbar}>
@@ -49,6 +60,11 @@ export function AppNavbar() {
         ))}
       </Stack>
 
+      <NavLink
+        icon={reset ? IconCheck : IconRefresh}
+        label={reset ? 'Demo data reset' : 'Reset demo data'}
+        onClick={onReset}
+      />
       <NavLink icon={IconLogout} label="Log out" onClick={() => navigate('/login')} />
     </nav>
   );

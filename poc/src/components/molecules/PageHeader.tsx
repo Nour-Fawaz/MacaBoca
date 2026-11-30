@@ -11,11 +11,14 @@ type Props = {
   back?: Crumb & { to: string };
   titleRight?: ReactNode; // small status next to the title
   right?: ReactNode; // page actions
+  rightAlign?: 'title' | 'bottom'; // line the actions up with the title or the bottom line
 };
 
-export function PageHeader({ title, subtitle, crumbs, back, titleRight, right }: Props) {
-  return (
-    <Stack gap={4} mb="lg">
+export function PageHeader({ title, subtitle, crumbs, back, titleRight, right, rightAlign = 'title' }: Props) {
+  const bottom = rightAlign === 'bottom' && right;
+
+  const header = (
+    <Stack gap={4} mb={bottom ? 0 : 'lg'}>
       {back && (
         <Anchor component={Link} to={back.to} size="sm" c="dimmed">
           <Group gap={2}>
@@ -45,7 +48,7 @@ export function PageHeader({ title, subtitle, crumbs, back, titleRight, right }:
           <Title order={2}>{title}</Title>
           {titleRight}
         </Group>
-        {right && <Box>{right}</Box>}
+        {right && !bottom && <Box>{right}</Box>}
       </Group>
       {subtitle && (
         <Text size="sm" c="dimmed" component="div">
@@ -53,5 +56,13 @@ export function PageHeader({ title, subtitle, crumbs, back, titleRight, right }:
         </Text>
       )}
     </Stack>
+  );
+
+  if (!bottom) return header;
+  return (
+    <Group justify="space-between" align="flex-end" wrap="nowrap" mb="lg">
+      {header}
+      <Box>{right}</Box>
+    </Group>
   );
 }

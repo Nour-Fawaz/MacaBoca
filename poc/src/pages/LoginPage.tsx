@@ -2,7 +2,6 @@ import { Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } f
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 
-// no real auth yet, sign in just goes to the patient list
 export function LoginPage() {
   const navigate = useNavigate();
 

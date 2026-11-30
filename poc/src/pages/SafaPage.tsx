@@ -1,11 +1,11 @@
-import { Button, Group, Menu, Stepper, Text } from '@mantine/core';
+import { Button, Group, Menu, Stepper, Text, Tooltip } from '@mantine/core';
 import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
 import { useStore } from '../data/store';
-import { chunksFor, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
+import { chunksFor, outOfOrder, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
 
 const steps = ['Select', 'Transcribe', 'Speakers', 'Review', 'Complete'];
 
@@ -17,12 +17,20 @@ export function SafaPage() {
 
 function SafaView({ id }: { id?: string }) {
   const navigate = useNavigate();
-  const { findAssessment } = useStore();
+  const { findAssessment, saveTranscript } = useStore();
   const found = findAssessment(id);
 
   const chunks = useMemo(() => (found ? chunksFor(found.assessment) : []), [found]);
   const allSegments = useMemo(() => (found ? segmentsFor(found.assessment) : []), [found]);
   const originals = useMemo(() => Object.fromEntries(allSegments.map((s) => [s.id, s])), [allSegments]);
+
+  const saved = found?.assessment.segments ?? [];
+  const savedChunks = new Set(saved.map((s) => s.chunk));
+  const loadSegments = (ids: number[]) => [
+    ...saved.filter((s) => ids.includes(s.chunk)),
+    ...allSegments.filter((s) => ids.includes(s.chunk) && !savedChunks.has(s.chunk)),
+  ];
+  const firstStep = (ids: number[]) => (ids.every((c) => savedChunks.has(c)) ? 3 : 1);
 
   const [step, setStep] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
@@ -35,20 +43,20 @@ function SafaView({ id }: { id?: string }) {
 
   const picked = chunks.filter((c) => selected.includes(c.id));
   const startTranscribe = () => {
-    setSegments(allSegments.filter((s) => selected.includes(s.chunk)));
-    setStep(1);
+    setSegments(loadSegments(selected));
+    setStep(firstStep(selected));
   };
   const doneTranscribing = useCallback(() => setStep(2), []);
   const cancelTranscribing = useCallback(() => setStep(0), []);
 
   if (!found) return <Text>Assessment not found.</Text>;
   const { patient, assessment: a } = found;
+  const badOrder = outOfOrder(segments).size;
 
   return (
     <>
       <PageHeader
         title="Transcribe & annotate"
-        back={{ label: 'Back to assessment', to: `/assessments/${a.id}` }}
         crumbs={[
           { label: 'Patients', to: '/patients' },
           { label: patient.name, to: `/patients/${patient.id}` },
@@ -76,13 +84,21 @@ function SafaView({ id }: { id?: string }) {
                   ))}
                 </Menu.Dropdown>
               </Menu>
-              <Button onClick={() => setDialog(true)}>Complete annotation</Button>
+              {/* blocked until every timestamp is back in order */}
+              <Tooltip
+                label={`Fix ${badOrder} out-of-order ${badOrder === 1 ? 'timestamp' : 'timestamps'} first`}
+                disabled={badOrder === 0}
+              >
+                <Button data-disabled={badOrder > 0 || undefined} onClick={() => badOrder === 0 && setDialog(true)}>
+                  Complete annotation
+                </Button>
+              </Tooltip>
             </Group>
           )
         }
       />
 
-      <Stepper active={step} size="sm" mb="xl" allowNextStepsSelect={false} onStepClick={setStep}>
+      <Stepper active={step} size="xs" mb="lg" allowNextStepsSelect={false} onStepClick={setStep}>
         {steps.map((s) => (
           <Stepper.Step key={s} label={s} />
         ))}
@@ -119,6 +135,10 @@ function SafaView({ id }: { id?: string }) {
           review.current?.nextUnverified();
         }}
         onComplete={() => {
+          saveTranscript(
+            a.id,
+            segments.map((s) => ({ ...s, role: s.role ?? roles[s.speaker] })),
+          );
           setStep(4);
           navigate(`/assessments/${a.id}`);
         }}
