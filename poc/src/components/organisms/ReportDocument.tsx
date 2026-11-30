@@ -6,18 +6,9 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { StatusBadge } from '@atoms';
 import { ReportSection } from '@molecules';
-import { clinician, domains, formatDate, resultColor, type Assessment, type Patient, type Question, type Result } from '../../data/mock';
+import { clinician, domains, formatDate, resultColor, type Assessment, type Patient, type Question, type ReportContent, type Result } from '../../data/mock';
 
-export type ReportDraft = {
-  summary: string;
-  fluency: string;
-  recommendations: string;
-  responses: Record<number, string>;
-  results: Record<number, Result>;
-  notes: Record<number, string>;
-  include: Record<number, boolean>;
-  flags: number[];
-};
+export type ReportDraft = ReportContent;
 
 type Props = {
   patient: Patient;
@@ -138,7 +129,7 @@ export function ReportDocument({ patient: p, assessment: a, draft: d, editing, s
                 <Stack gap="sm">
                   {g.qs.map((q) => {
                     const r = resultOf(q);
-                    const note = d.notes[q.num] ?? q.note;
+                    const note = q.note;
                     return (
                       <Box key={q.num}>
                         <Group justify="space-between" wrap="nowrap" mb={4}>

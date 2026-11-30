@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader, SectionCard } from '@molecules';
 import { NotesCard } from '@organisms';
-import { formatDate, formatTime, type Result } from '../data/mock';
+import { formatDate, formatTime, type Result, type Question } from '../data/mock';
 import { useStore } from '../data/store';
 
 // remount per question so local state resets
@@ -15,20 +15,24 @@ export function QuestionPage() {
 
 function QuestionView({ id, num }: { id?: string; num: number }) {
   const navigate = useNavigate();
-  const { findAssessment } = useStore();
+  const { findAssessment, updateQuestion } = useStore();
   const found = findAssessment(id);
   const q = found?.assessment.questions.find((x) => x.num === num);
 
   // panel is hidden by default, per supervisor feedback
   const [panel, setPanel] = useState(false);
-  const [result, setResult] = useState<Result | undefined>(q?.result);
-  const [flagged, setFlagged] = useState(!!q?.flag);
-  const [verified, setVerified] = useState(!!q?.verified);
 
   if (!found || !q) return <Text>Question not found.</Text>;
   const { patient, assessment: a } = found;
   const total = a.questions.length;
   const go = (n: number) => navigate(`/assessments/${a.id}/q/${n}`);
+
+  const set = (patch: Partial<Question>) => updateQuestion(a.id, q.num, patch);
+  const result = q.result;
+  const flagged = !!q.flag;
+  const verified = q.verified;
+  const setResult = (r: Result) => set({ result: r, manual: true });
+  const toggleFlag = () => set({ flag: flagged ? undefined : 'marked by clinician' });
 
   return (
     <>
@@ -128,7 +132,13 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
                       </Button>
                     </Group>
                   </SectionCard>
-                  <NotesCard title="Clinician notes" placeholder="Add notes for the clinician..." rows={5} />
+                  <NotesCard
+                    title="Clinician notes"
+                    placeholder="Add notes for the clinician..."
+                    rows={5}
+                    initial={q.clinicianNote ?? ''}
+                    onSave={(clinicianNote) => set({ clinicianNote })}
+                  />
                 </Stack>
               </Grid.Col>
             </Grid>
@@ -146,13 +156,13 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
                 <SectionCard title="Interference detection">
                   <Group justify="space-between">
                     <Text size="sm" c="dimmed">
-                      {flagged ? `Flagged: ${q.flag ?? 'marked by clinician'}` : 'No interference flagged'}
+                      {flagged ? `Flagged: ${q.flag}` : 'No interference flagged'}
                     </Text>
                     <ActionIcon
                       size="lg"
                       variant={flagged ? 'light' : 'default'}
                       color="yellow"
-                      onClick={() => setFlagged((f) => !f)}
+                      onClick={toggleFlag}
                       aria-label="flag interference"
                     >
                       {flagged ? <IconFlagFilled size={18} /> : <IconFlag size={18} />}
@@ -163,10 +173,16 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
                   <Switch
                     label={verified ? 'Verified' : 'Not verified'}
                     checked={verified}
-                    onChange={(e) => setVerified(e.currentTarget.checked)}
+                    onChange={(e) => set({ verified: e.currentTarget.checked })}
                   />
                 </SectionCard>
-                <NotesCard title="Question notes" placeholder="Notes about this question" initial={q.note} rows={6} />
+                <NotesCard
+                  title="Question notes"
+                  placeholder="Notes about this question"
+                  initial={q.note}
+                  rows={6}
+                  onSave={(note) => set({ note })}
+                />
               </Stack>
             </Paper>
           </Grid.Col>

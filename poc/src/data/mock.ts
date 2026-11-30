@@ -17,6 +17,17 @@ export type Question = {
   verified: boolean;
   flag?: string;
   note: string;
+  clinicianNote?: string;
+};
+
+export type ReportContent = {
+  summary: string;
+  fluency: string;
+  recommendations: string;
+  responses: Record<number, string>;
+  results: Record<number, Result>;
+  include: Record<number, boolean>;
+  flags: number[];
 };
 
 export type Assessment = {
@@ -33,6 +44,8 @@ export type Assessment = {
   notes: string;
   questions: Question[];
   segments?: Segment[];
+  report?: ReportContent;
+  reportSavedAt?: string;
 };
 
 export type Report = {

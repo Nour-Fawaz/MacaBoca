@@ -1,10 +1,11 @@
-import { Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core';
+import { Anchor, Button, Center, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core';
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router';
+import { useStore } from '../data/store';
 
-// no real auth yet, sign in just goes to the patient list
 export function LoginPage() {
   const navigate = useNavigate();
+  const { resetData } = useStore();
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -27,6 +28,9 @@ export function LoginPage() {
             <Button type="submit" fullWidth>
               Sign in
             </Button>
+            <Anchor size="xs" c="dimmed" ta="center" onClick={resetData}>
+              Reset demo data
+            </Anchor>
           </Stack>
         </form>
       </Paper>
