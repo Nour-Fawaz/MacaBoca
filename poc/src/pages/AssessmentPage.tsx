@@ -1,5 +1,5 @@
 import { Badge, Button, Grid, Group, Paper, Stack, Text } from '@mantine/core';
-import { IconCheck, IconFileText, IconWaveSine } from '@tabler/icons-react';
+import { IconCheck, IconFileText, IconScissors, IconWaveSine } from '@tabler/icons-react';
 import { WarningChip } from '@atoms';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
@@ -42,6 +42,7 @@ function AssessmentView({ id }: { id?: string }) {
           { label: a.name },
         ]}
         subtitle={`${formatDate(a.date)} · Overall score ${percent}%`}
+        rightAlign="bottom"
         right={
           <Group gap="xs">
             {/* uc14 */}
@@ -52,12 +53,21 @@ function AssessmentView({ id }: { id?: string }) {
             >
               {a.reviewed ? 'Mark as not reviewed' : 'Mark as reviewed'}
             </Button>
+            {/* workflow b: whole recording */}
             <Button
               variant="default"
               leftSection={<IconWaveSine size={14} />}
+              onClick={() => navigate(`/assessments/${a.id}/safa?mode=full`)}
+            >
+              Annotate in SAFA
+            </Button>
+            {/* workflow c: pick parts first */}
+            <Button
+              variant="default"
+              leftSection={<IconScissors size={14} />}
               onClick={() => navigate(`/assessments/${a.id}/safa`)}
             >
-              Open in SAFA
+              Refine in SAFA
             </Button>
             <Button leftSection={<IconFileText size={14} />} onClick={() => navigate(`/assessments/${a.id}/report`)}>
               Generate report

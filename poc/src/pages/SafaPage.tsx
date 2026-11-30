@@ -1,7 +1,7 @@
 import { Button, Group, Menu, Stepper, Text } from '@mantine/core';
 import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
 import { useStore } from '../data/store';
@@ -19,17 +19,19 @@ function SafaView({ id }: { id?: string }) {
   const navigate = useNavigate();
   const { findAssessment } = useStore();
   const found = findAssessment(id);
+  // workflow b (?mode=full) skips select and transcribes everything; workflow c starts at select
+  const full = useSearchParams()[0].get('mode') === 'full';
 
   const chunks = useMemo(() => (found ? chunksFor(found.assessment) : []), [found]);
   const allSegments = useMemo(() => (found ? segmentsFor(found.assessment) : []), [found]);
   const originals = useMemo(() => Object.fromEntries(allSegments.map((s) => [s.id, s])), [allSegments]);
 
-  const [step, setStep] = useState(0);
-  const [selected, setSelected] = useState<number[]>([]);
+  const [step, setStep] = useState(full ? 1 : 0);
+  const [selected, setSelected] = useState<number[]>(() => (full ? chunks.map((c) => c.id) : []));
   const [roles, setRoles] = useState<Record<string, Role | undefined>>(
     Object.fromEntries(detected.map((s) => [s.id, s.role])),
   );
-  const [segments, setSegments] = useState<Segment[]>([]);
+  const [segments, setSegments] = useState<Segment[]>(() => (full ? allSegments : []));
   const [dialog, setDialog] = useState(false);
   const review = useRef<{ nextUnverified: () => void }>(null);
 
@@ -39,7 +41,11 @@ function SafaView({ id }: { id?: string }) {
     setStep(1);
   };
   const doneTranscribing = useCallback(() => setStep(2), []);
-  const cancelTranscribing = useCallback(() => setStep(0), []);
+  // full mode has no select step to go back to
+  const cancelTranscribing = useCallback(
+    () => (full ? navigate(`/assessments/${id}`) : setStep(0)),
+    [full, navigate, id],
+  );
 
   if (!found) return <Text>Assessment not found.</Text>;
   const { patient, assessment: a } = found;
