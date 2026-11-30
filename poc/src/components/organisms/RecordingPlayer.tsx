@@ -1,5 +1,5 @@
 import { ActionIcon, AspectRatio, Center, Group, Paper, Select, Slider, Stack, Text } from '@mantine/core';
-import { IconPlayerPauseFilled, IconPlayerPlayFilled, IconVolume } from '@tabler/icons-react';
+import { IconPlayerPauseFilled, IconPlayerPlayFilled } from '@tabler/icons-react';
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
 import { formatTime } from '../../data/mock';
 
@@ -10,11 +10,16 @@ type Props = {
   markers?: number[]; // question starts
   label?: string;
   speed?: boolean; // show playback speed
+  onPlayingChange?: (playing: boolean) => void;
 };
 
 // placeholder video with working fake playback
-export function RecordingPlayer({ duration, time, setTime, markers = [], label, speed }: Props) {
+export function RecordingPlayer({ duration, time, setTime, markers = [], label, speed, onPlayingChange }: Props) {
   const [playing, setPlaying] = useState(false);
+  const toggle = () => {
+    setPlaying(!playing);
+    onPlayingChange?.(!playing);
+  };
   const [rate, setRate] = useState('1');
 
   useEffect(() => {
@@ -35,7 +40,7 @@ export function RecordingPlayer({ duration, time, setTime, markers = [], label, 
                 {label}
               </Text>
             )}
-            <ActionIcon size={56} radius="xl" variant="white" color="gray" onClick={() => setPlaying((p) => !p)} aria-label="play">
+            <ActionIcon size={56} radius="xl" variant="white" color="gray" onClick={toggle} aria-label="play">
               <Play size={24} />
             </ActionIcon>
           </Center>
@@ -44,7 +49,7 @@ export function RecordingPlayer({ duration, time, setTime, markers = [], label, 
 
       <Paper withBorder p="sm">
         <Group gap="sm" wrap="nowrap">
-          <ActionIcon variant="subtle" color="gray" onClick={() => setPlaying((p) => !p)} aria-label="play">
+          <ActionIcon variant="subtle" color="gray" onClick={toggle} aria-label="play">
             <Play size={16} />
           </ActionIcon>
           {speed && (
@@ -70,7 +75,6 @@ export function RecordingPlayer({ duration, time, setTime, markers = [], label, 
           <Text size="xs" c="dimmed" style={{ whiteSpace: 'nowrap' }}>
             {formatTime(time)} / {formatTime(duration)}
           </Text>
-          {speed && <IconVolume size={16} color="var(--mantine-color-gray-6)" />}
         </Group>
       </Paper>
     </Stack>

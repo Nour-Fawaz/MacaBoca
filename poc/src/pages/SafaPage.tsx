@@ -62,7 +62,6 @@ function SafaView({ id }: { id?: string }) {
     <>
       <PageHeader
         title="Transcribe & annotate"
-        back={{ label: 'Back to assessment', to: `/assessments/${a.id}` }}
         crumbs={[
           { label: 'Patients', to: '/patients' },
           { label: patient.name, to: `/patients/${patient.id}` },
@@ -96,7 +95,7 @@ function SafaView({ id }: { id?: string }) {
         }
       />
 
-      <Stepper active={step} size="sm" mb="xl" allowNextStepsSelect={false} onStepClick={setStep}>
+      <Stepper active={step} size="xs" mb="lg" allowNextStepsSelect={false} onStepClick={setStep}>
         {steps.map((s) => (
           <Stepper.Step key={s} label={s} />
         ))}
