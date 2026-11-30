@@ -202,11 +202,11 @@ export const patients: Patient[] = [
   },
 ];
 
-export const findPatient = (id?: string) => patients.find((p) => p.id === id);
+export const findPatientIn = (list: Patient[], id?: string) => list.find((p) => p.id === id);
 
 // assessment plus the patient it belongs to
-export function findAssessment(id?: string) {
-  for (const patient of patients) {
+export function findAssessmentIn(list: Patient[], id?: string) {
+  for (const patient of list) {
     const a = patient.assessments.find((x) => x.id === id);
     if (a) return { patient, assessment: a };
   }

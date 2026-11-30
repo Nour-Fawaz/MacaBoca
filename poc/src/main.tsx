@@ -6,11 +6,14 @@ import './global.css';
 import { MantineProvider } from '@mantine/core';
 import { theme } from './theme';
 import App from './App';
+import { StoreProvider } from './data/StoreProvider';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <MantineProvider theme={theme} defaultColorScheme="light">
-      <App />
+      <StoreProvider>
+        <App />
+      </StoreProvider>
     </MantineProvider>
   </StrictMode>,
 );

@@ -2,11 +2,11 @@ import { Button, Group, Paper, TextInput } from '@mantine/core';
 import { useState } from 'react';
 import { PageHeader } from '@molecules';
 import { AddPatientModal, PatientList } from '@organisms';
-import { patients } from '../data/mock';
+import { useStore } from '../data/store';
 
 export function PatientsPage() {
+  const { patients: list, addPatient } = useStore();
   const [search, setSearch] = useState('');
-  const [list, setList] = useState(patients);
   const [adding, setAdding] = useState(false);
 
   const q = search.toLowerCase();
@@ -33,7 +33,7 @@ export function PatientsPage() {
         nextId={`P-${String(124 + list.length).padStart(4, '0')}`}
         onClose={() => setAdding(false)}
         onAdd={(p) => {
-          setList((l) => [...l, p]);
+          addPatient(p);
           setAdding(false);
         }}
       />

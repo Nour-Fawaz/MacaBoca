@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { NotesCard, QuestionList, RecordingPlayer, ResultsSummary, TranscriptCard } from '@organisms';
-import { findAssessment, formatDate } from '../data/mock';
+import { formatDate } from '../data/mock';
+import { useStore } from '../data/store';
 
 export function AssessmentPage() {
   const { id } = useParams();
@@ -13,6 +14,7 @@ export function AssessmentPage() {
 
 function AssessmentView({ id }: { id?: string }) {
   const navigate = useNavigate();
+  const { findAssessment } = useStore();
   const [time, setTime] = useState(0);
   const found = findAssessment(id);
 

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader, SectionCard } from '@molecules';
 import { NotesCard } from '@organisms';
-import { findAssessment, formatDate, formatTime, type Result } from '../data/mock';
+import { formatDate, formatTime, type Result } from '../data/mock';
+import { useStore } from '../data/store';
 
 // remount per question so local state resets
 export function QuestionPage() {
@@ -14,6 +15,7 @@ export function QuestionPage() {
 
 function QuestionView({ id, num }: { id?: string; num: number }) {
   const navigate = useNavigate();
+  const { findAssessment } = useStore();
   const found = findAssessment(id);
   const q = found?.assessment.questions.find((x) => x.num === num);
 

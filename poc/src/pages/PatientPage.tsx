@@ -4,18 +4,13 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { AssessmentTable, EditProfileModal, PatientProfile, ReportTable, ScoreChart } from '@organisms';
-import { findPatient } from '../data/mock';
+import { useStore } from '../data/store';
 
 export function PatientPage() {
   const { id } = useParams();
-  return <PatientView key={id} id={id} />;
-}
-
-function PatientView({ id }: { id?: string }) {
-  const found = findPatient(id);
-  // local copy so profile edits show up (not saved anywhere)
-  const [patient, setPatient] = useState(found);
+  const { findPatient, updatePatient } = useStore();
   const [editing, setEditing] = useState(false);
+  const patient = findPatient(id);
 
   if (!patient) return <Text>Patient not found.</Text>;
 
@@ -49,7 +44,7 @@ function PatientView({ id }: { id?: string }) {
         patient={patient}
         onClose={() => setEditing(false)}
         onSave={(p) => {
-          setPatient(p);
+          updatePatient(p);
           setEditing(false);
         }}
       />
