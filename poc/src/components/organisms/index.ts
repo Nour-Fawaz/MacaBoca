@@ -3,6 +3,7 @@ export { AppLayout } from './AppLayout';
 export { AppNavbar } from './AppNavbar';
 export { AssessmentTable } from './AssessmentTable';
 export { EditProfileModal } from './EditProfileModal';
+export { InterferenceFlag } from './InterferenceFlag';
 export { NotesCard } from './NotesCard';
 export { PatientList } from './PatientList';
 export { PatientProfile } from './PatientProfile';

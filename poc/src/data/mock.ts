@@ -17,7 +17,6 @@ export type Question = {
   verified: boolean;
   flag?: string;
   note: string;
-  clinicianNote?: string;
 };
 
 export type ReportContent = {
