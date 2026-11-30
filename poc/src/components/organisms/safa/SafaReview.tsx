@@ -1,7 +1,7 @@
 import { Badge, Button, Grid, Group, Paper, Progress, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Tooltip } from '@mantine/core';
-import { IconCheck, IconPencil } from '@tabler/icons-react';
+import { IconAlertTriangle, IconCheck, IconPencil } from '@tabler/icons-react';
 import { Fragment, useImperativeHandle, useMemo, useState, type Ref, type Dispatch, type SetStateAction } from 'react';
-import { formatTime, type Assessment, type Chunk, type Role, type Segment } from '../../../data/mock';
+import { formatTime, outOfOrder, type Assessment, type Chunk, type Role, type Segment } from '../../../data/mock';
 import { RecordingPlayer } from '../RecordingPlayer';
 import { SegmentEditor } from './SegmentEditor';
 
@@ -25,6 +25,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
   const [isPlaying, setIsPlaying] = useState(false);
 
   const roleOf = (s: Segment) => s.role ?? speakerRoles[s.speaker];
+  const badOrder = outOfOrder(segments);
   const edited = (s: Segment) => s.text !== s.original;
   const update = (id: string, patch: Partial<Segment>) =>
     setSegments((all) => all.map((s) => (s.id === id ? { ...s, ...patch } : s)));
@@ -191,6 +192,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                     original={{ start: originals[s.id].start, role: speakerRoles[s.speaker] }}
                                     update={(patch) => update(s.id, patch)}
                                     onReplay={() => setTime(s.start)}
+                                    orderError={badOrder.get(s.id)}
                                     onVerify={() => {
                                       update(s.id, { verified: true });
                                       setOpen(null);
@@ -206,11 +208,16 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                   setTime(s.start);
                                 }}
                                 // only highlight what's being spoken while the video plays
-                                bg={isPlaying && playing === s.id ? 'cyan.0' : undefined}
-                                style={{ cursor: 'pointer' }}
+                                bg={badOrder.has(s.id) ? 'red.0' : isPlaying && playing === s.id ? 'cyan.0' : undefined}
+                                // red outline when the timestamp is out of order
+                                style={{
+                                  cursor: 'pointer',
+                                  outline: badOrder.has(s.id) ? '1px solid var(--mantine-color-red-4)' : undefined,
+                                  outlineOffset: -1,
+                                }}
                               >
                                 <Table.Td w={60}>
-                                  <Text size="xs" c="dimmed">
+                                  <Text size="xs" c={badOrder.has(s.id) ? 'red.7' : 'dimmed'} fw={badOrder.has(s.id) ? 600 : undefined}>
                                     {formatTime(s.start)}
                                   </Text>
                                 </Table.Td>
@@ -223,7 +230,15 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                   <Text size="sm">{s.text}</Text>
                                 </Table.Td>
                                 <Table.Td w={150} ta="right">
-                                  <SegmentStatus segment={s} edited={edited(s)} />
+                                  {badOrder.has(s.id) ? (
+                                    <Tooltip label={badOrder.get(s.id)}>
+                                      <Badge size="sm" variant="light" color="red" tt="none" fw={500} leftSection={<IconAlertTriangle size={12} />}>
+                                        Out of order
+                                      </Badge>
+                                    </Tooltip>
+                                  ) : (
+                                    <SegmentStatus segment={s} edited={edited(s)} />
+                                  )}
                                 </Table.Td>
                               </Table.Tr>
                             )}

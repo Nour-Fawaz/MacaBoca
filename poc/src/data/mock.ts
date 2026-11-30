@@ -323,3 +323,15 @@ export const resultLabel = (q: Question) =>
   q.result === 'manual' ? 'Needs manual evaluation' : `${q.result === 'correct' ? 'Correct' : 'Incorrect'}${q.manual ? ' (manual)' : ''}`;
 
 export const resultColor = (r: Result) => (r === 'correct' ? 'green' : r === 'incorrect' ? 'red' : 'yellow');
+
+// segments whose onset breaks time order with the line before them, id -> message
+export function outOfOrder(segments: Segment[]): Map<string, string> {
+  const bad = new Map<string, string>();
+  segments.forEach((s, i) => {
+    const prev = segments[i - 1];
+    if (!prev || prev.chunk !== s.chunk || s.start >= prev.start) return;
+    bad.set(s.id, `Must be after ${formatTime(prev.start)}`);
+    if (!bad.has(prev.id)) bad.set(prev.id, `Must be before ${formatTime(s.start)}`);
+  });
+  return bad;
+}

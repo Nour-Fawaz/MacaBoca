@@ -1,11 +1,11 @@
-import { Button, Group, Menu, Stepper, Text } from '@mantine/core';
+import { Button, Group, Menu, Stepper, Text, Tooltip } from '@mantine/core';
 import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
 import { useStore } from '../data/store';
-import { chunksFor, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
+import { chunksFor, outOfOrder, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
 
 const steps = ['Select', 'Transcribe', 'Speakers', 'Review', 'Complete'];
 
@@ -57,6 +57,7 @@ function SafaView({ id }: { id?: string }) {
 
   if (!found) return <Text>Assessment not found.</Text>;
   const { patient, assessment: a } = found;
+  const badOrder = outOfOrder(segments).size;
 
   return (
     <>
@@ -89,7 +90,15 @@ function SafaView({ id }: { id?: string }) {
                   ))}
                 </Menu.Dropdown>
               </Menu>
-              <Button onClick={() => setDialog(true)}>Complete annotation</Button>
+              {/* blocked until every timestamp is back in order */}
+              <Tooltip
+                label={`Fix ${badOrder} out-of-order ${badOrder === 1 ? 'timestamp' : 'timestamps'} first`}
+                disabled={badOrder === 0}
+              >
+                <Button data-disabled={badOrder > 0 || undefined} onClick={() => badOrder === 0 && setDialog(true)}>
+                  Complete annotation
+                </Button>
+              </Tooltip>
             </Group>
           )
         }

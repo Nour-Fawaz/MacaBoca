@@ -10,15 +10,17 @@ type Props = {
   update: (patch: Partial<Segment>) => void;
   onReplay: () => void;
   onVerify: () => void;
+  orderError?: string; // onset is out of order with a neighbouring line
 };
 
+// only accepts mm:ss, anything else snaps back to the old value
 const toSeconds = (v: string) => {
-  const [m, s] = v.split(':').map(Number);
-  return Number.isFinite(m) && Number.isFinite(s) ? m * 60 + s : undefined;
+  const m = v.trim().match(/^(\d{1,2}):([0-5]\d)$/);
+  return m ? Number(m[1]) * 60 + Number(m[2]) : undefined;
 };
 
 // every field is editable (supervisor feedback)
-export function SegmentEditor({ segment: s, role, original, update, onReplay, onVerify }: Props) {
+export function SegmentEditor({ segment: s, role, original, update, onReplay, onVerify, orderError }: Props) {
   const [onset, setOnset] = useState(formatTime(s.start));
   const changed = s.text !== s.original;
 
@@ -32,7 +34,14 @@ export function SegmentEditor({ segment: s, role, original, update, onReplay, on
             size="xs"
             w={80}
             value={onset}
-            onChange={(e) => setOnset(e.currentTarget.value)}
+            error={!!orderError}
+            onChange={(e) => {
+              const v = e.currentTarget.value;
+              setOnset(v);
+              // apply as soon as it's a valid time so the order check and verify update live
+              const sec = toSeconds(v);
+              if (sec !== undefined) update({ start: sec });
+            }}
             onBlur={() => {
               const sec = toSeconds(onset);
               if (sec !== undefined) update({ start: sec });
@@ -60,17 +69,29 @@ export function SegmentEditor({ segment: s, role, original, update, onReplay, on
             allowDeselect={false}
           />
           <Group gap="xs" ml="auto">
-            <Anchor size="xs" onClick={() => update({ text: s.original, start: original.start, role: original.role })}>
+            <Anchor
+              size="xs"
+              onClick={() => {
+                update({ text: s.original, start: original.start, role: original.role });
+                setOnset(formatTime(original.start));
+              }}
+            >
               Revert to original
             </Anchor>
             <Button size="xs" variant="default" leftSection={<IconPlayerPlayFilled size={12} />} onClick={onReplay}>
               Replay
             </Button>
-            <Button size="xs" leftSection={<IconCheck size={14} />} onClick={onVerify}>
+            {/* can't verify a line with a bad timestamp */}
+            <Button size="xs" leftSection={<IconCheck size={14} />} onClick={onVerify} disabled={!!orderError}>
               Verify
             </Button>
           </Group>
         </Group>
+        {orderError && (
+          <Text size="xs" c="red.7">
+            Onset is out of order. {orderError}.
+          </Text>
+        )}
         <Text size="xs" c="dimmed">
           Speaker changes apply to this segment only. Use the Speakers step to change all.
         </Text>
