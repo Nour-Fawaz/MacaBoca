@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { findAssessmentIn, findPatientIn, patients as seed, type Assessment, type Patient } from './mock';
 import { StoreContext, type Store } from './store';
 
-const KEY = 'telac-poc-data-v1';
+const KEY = 'telac-poc-data-v2';
 
 function load(): Patient[] {
   try {

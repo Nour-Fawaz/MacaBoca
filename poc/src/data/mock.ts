@@ -13,6 +13,7 @@ export type Question = {
   target: string;
   answer: string;
   result: Result;
+  autoResult: Result;
   manual: boolean;
   verified: boolean;
   flag?: string;
@@ -130,6 +131,7 @@ function makeQuestions(score: number, reviewed: boolean): Question[] {
       ...t,
       start: 42 + i * 95,
       result,
+      autoResult: result,
       manual,
       verified: reviewed || ![1, 2, 7, 9].includes(i),
       flag: flags[i],
