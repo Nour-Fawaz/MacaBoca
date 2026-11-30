@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { QuestionNoteDrawer, ReportDocument, type ReportDraft } from '@organisms';
-import { findAssessment, reportFor, type Question } from '../data/mock';
+import { reportFor, type Question } from '../data/mock';
+import { useStore } from '../data/store';
 
 const now = () => new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
 
@@ -14,6 +15,7 @@ export function ReportPage() {
 }
 
 function ReportView({ id }: { id?: string }) {
+  const { findAssessment } = useStore();
   const found = findAssessment(id);
   const report = found && reportFor(found.patient, found.assessment);
 

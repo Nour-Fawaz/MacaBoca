@@ -1,10 +1,12 @@
-import { Button, Grid, Paper, Stack, Text } from '@mantine/core';
-import { IconFileText, IconWaveSine } from '@tabler/icons-react';
+import { Badge, Button, Grid, Group, Paper, Stack, Text } from '@mantine/core';
+import { IconCheck, IconFileText, IconWaveSine } from '@tabler/icons-react';
+import { WarningChip } from '@atoms';
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
-import { NotesCard, QuestionList, RecordingPlayer, ResultsSummary, TranscriptCard } from '@organisms';
-import { findAssessment, formatDate } from '../data/mock';
+import { NotesCard, QuestionList, RecordingPlayer, TranscriptCard } from '@organisms';
+import { formatDate } from '../data/mock';
+import { useStore } from '../data/store';
 
 export function AssessmentPage() {
   const { id } = useParams();
@@ -13,6 +15,7 @@ export function AssessmentPage() {
 
 function AssessmentView({ id }: { id?: string }) {
   const navigate = useNavigate();
+  const { findAssessment, updateAssessment } = useStore();
   const [time, setTime] = useState(0);
   const found = findAssessment(id);
 
@@ -24,6 +27,15 @@ function AssessmentView({ id }: { id?: string }) {
     <>
       <PageHeader
         title={`${a.name} · ${a.language}`}
+        titleRight={
+          a.reviewed ? (
+            <Badge variant="light" tt="none" leftSection={<IconCheck size={12} />}>
+              Reviewed
+            </Badge>
+          ) : (
+            <WarningChip label="Not reviewed" />
+          )
+        }
         crumbs={[
           { label: 'Patients', to: '/patients' },
           { label: patient.name, to: `/patients/${patient.id}` },
@@ -31,9 +43,26 @@ function AssessmentView({ id }: { id?: string }) {
         ]}
         subtitle={`${formatDate(a.date)} · Overall score ${percent}%`}
         right={
-          <Button leftSection={<IconFileText size={16} />} onClick={() => navigate(`/assessments/${a.id}/report`)}>
-            Generate report
-          </Button>
+          <Group gap="xs">
+            {/* uc14 */}
+            <Button
+              variant="default"
+              leftSection={<IconCheck size={14} />}
+              onClick={() => updateAssessment(a.id, { reviewed: !a.reviewed })}
+            >
+              {a.reviewed ? 'Mark as not reviewed' : 'Mark as reviewed'}
+            </Button>
+            <Button
+              variant="default"
+              leftSection={<IconWaveSine size={14} />}
+              onClick={() => navigate(`/assessments/${a.id}/safa`)}
+            >
+              Open in SAFA
+            </Button>
+            <Button leftSection={<IconFileText size={14} />} onClick={() => navigate(`/assessments/${a.id}/report`)}>
+              Generate report
+            </Button>
+          </Group>
         }
       />
 
@@ -53,18 +82,8 @@ function AssessmentView({ id }: { id?: string }) {
             </Stack>
           </Grid.Col>
           <Grid.Col span={{ base: 12, md: 7 }}>
-            <Stack>
-              <ResultsSummary assessment={a} />
-              <QuestionList assessment={a} onSeek={setTime} />
-              <Button
-                variant="default"
-                leftSection={<IconWaveSine size={16} />}
-                onClick={() => navigate(`/assessments/${a.id}/safa`)}
-                style={{ alignSelf: 'flex-start' }}
-              >
-                Open full assessment in SAFA
-              </Button>
-            </Stack>
+            {/* stretches to the height of the left column */}
+            <QuestionList assessment={a} onSeek={setTime} />
           </Grid.Col>
         </Grid>
       </Paper>

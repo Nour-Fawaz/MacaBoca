@@ -4,7 +4,8 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
-import { chunksFor, findAssessment, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
+import { useStore } from '../data/store';
+import { chunksFor, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
 
 const steps = ['Select', 'Transcribe', 'Speakers', 'Review', 'Complete'];
 
@@ -16,6 +17,7 @@ export function SafaPage() {
 
 function SafaView({ id }: { id?: string }) {
   const navigate = useNavigate();
+  const { findAssessment } = useStore();
   const found = findAssessment(id);
 
   const chunks = useMemo(() => (found ? chunksFor(found.assessment) : []), [found]);

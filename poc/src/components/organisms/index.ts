@@ -11,7 +11,6 @@ export { QuestionNoteDrawer } from './QuestionNoteDrawer';
 export { RecordingPlayer } from './RecordingPlayer';
 export { ReportDocument, type ReportDraft } from './ReportDocument';
 export { ReportTable } from './ReportTable';
-export { ResultsSummary } from './ResultsSummary';
 export { ScoreChart } from './ScoreChart';
 export { TranscriptCard } from './TranscriptCard';
 export * from './safa';

@@ -153,7 +153,7 @@ function report(id: string, assessmentId: string, date: string, title: string, s
   return { id, assessmentId, date, title, status, fluency: '', recommendations: '' };
 }
 
-export const patients: Patient[] = [
+const handmade: Patient[] = [
   {
     id: 'P-0123',
     name: 'Lily Chen',
@@ -202,11 +202,44 @@ export const patients: Patient[] = [
   },
 ];
 
-export const findPatient = (id?: string) => patients.find((p) => p.id === id);
+// filler patients so the list has workflow-a volume (50 total)
+const first = ['Olivia', 'Lucas', 'Emma', 'Noah', 'Ava', 'Leo', 'Chloe', 'Ryan', 'Zoe', 'Kevin', 'Grace', 'Jason', 'Ella', 'Daniel', 'Iris', 'Henry'];
+const last = ['Zhang', 'Li', 'Huang', 'Zhao', 'Wu', 'Zhou', 'Xu', 'Sun', 'Ma', 'Zhu', 'Hu', 'Guo', 'He', 'Lin', 'Luo'];
+const cities = ['Hamilton, ON', 'Toronto, ON', 'Mississauga, ON', 'Markham, ON', 'Waterloo, ON', 'Oakville, ON'];
+
+const filler: Patient[] = Array.from({ length: 47 }, (_, i) => {
+  const n = 126 + i;
+  const name = `${first[i % first.length]} ${last[(i * 7) % last.length]}`;
+  const assessments = Array.from({ length: 1 + (i % 3) }, (_, j) => {
+    const year = j === 0 ? 2026 : 2025;
+    // newest is jan–oct 2026 so nothing lands in the future
+    const month = String(j === 0 ? 1 + (i % 10) : 12 - ((i + j * 4) % 12)).padStart(2, '0');
+    const day = String(1 + (i % 27)).padStart(2, '0');
+    const lang = (i + j) % 2 ? 'Mandarin' : 'English';
+    // every 4th patient's newest assessment still needs review
+    const reviewed = j > 0 || i % 4 !== 0;
+    return assessment(`A-${n}${j}`, `${year}-${month}-${day}`, `Language assessment ${'ABC'[j]}`, lang, 10 + ((i * 3 + j * 5) % 13), reviewed);
+  }).sort((x, y) => y.date.localeCompare(x.date));
+  return {
+    id: `P-0${n}`,
+    name,
+    age: 4 + (i % 5),
+    gender: i % 2 ? 'Male' : 'Female',
+    languages: ['Mandarin', 'English'],
+    location: cities[i % cities.length],
+    email: `parent.${last[(i * 7) % last.length].toLowerCase()}${n}@example.com`,
+    assessments,
+    reports: [],
+  };
+});
+
+export const patients: Patient[] = [...handmade, ...filler];
+
+export const findPatientIn = (list: Patient[], id?: string) => list.find((p) => p.id === id);
 
 // assessment plus the patient it belongs to
-export function findAssessment(id?: string) {
-  for (const patient of patients) {
+export function findAssessmentIn(list: Patient[], id?: string) {
+  for (const patient of list) {
     const a = patient.assessments.find((x) => x.id === id);
     if (a) return { patient, assessment: a };
   }

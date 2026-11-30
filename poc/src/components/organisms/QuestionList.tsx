@@ -14,8 +14,21 @@ export function QuestionList({ assessment: a, onSeek }: Props) {
   const navigate = useNavigate();
 
   return (
-    <SectionCard title={`Questions (${a.questions.length})`}>
-      <ScrollArea h={420} offsetScrollbars>
+    <SectionCard
+      title={`Questions (${a.questions.length})`}
+      right={
+        // score and counts as plain text, replaces the old summary boxes
+        <Text size="sm" c="dimmed">
+          Score{' '}
+          <Text span fw={700} c="dark">
+            {a.score} / {a.maxScore}
+          </Text>
+          {' · '}
+          {a.questions.filter((q) => !q.verified).length} unverified · {a.questions.filter((q) => q.flag).length} flagged
+        </Text>
+      }
+    >
+      <ScrollArea style={{ flex: '1 1 0', minHeight: 200 }} offsetScrollbars>
         <Table highlightOnHover verticalSpacing="xs">
           <Table.Tbody>
             {a.questions.map((q) => {
