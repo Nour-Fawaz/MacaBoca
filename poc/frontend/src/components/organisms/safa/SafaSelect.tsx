@@ -65,14 +65,6 @@ export function SafaSelect({ chunks, selected, setSelected, onNext }: Props) {
                       {manual > 0 && ` · ${manual} need manual evaluation`}
                     </Text>
                   </Group>
-                  {/* tasks inside the chunk */}
-                  <Group gap={6}>
-                    {c.tasks.map((t) => (
-                      <Badge key={t} size="sm" variant="outline" color="gray" tt="none" fw={500}>
-                        {t}
-                      </Badge>
-                    ))}
-                  </Group>
                 </Stack>
               </Group>
             </Paper>

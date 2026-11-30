@@ -1,10 +1,11 @@
 import { Button, Group, Menu, Stepper, Text, Tooltip } from '@mantine/core';
-import { IconCheck, IconChevronDown, IconDownload } from '@tabler/icons-react';
+import { IconCheck, IconChevronDown, IconFileText, IconPrinter } from '@tabler/icons-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
 import { useStore } from '../data/store';
+import { downloadTxt, printPdf, transcriptText } from '../data/transcript';
 import { chunksFor, outOfOrder, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
 
 const steps = ['Select', 'Transcribe', 'Speakers', 'Review', 'Complete'];
@@ -77,11 +78,19 @@ function SafaView({ id }: { id?: string }) {
                   </Button>
                 </Menu.Target>
                 <Menu.Dropdown>
-                  {['CSV', 'TextGrid', 'JSON'].map((f) => (
-                    <Menu.Item key={f} leftSection={<IconDownload size={14} />}>
-                      {f}
-                    </Menu.Item>
-                  ))}
+                  {/* exports whatever is on screen, even mid-review */}
+                  <Menu.Item
+                    leftSection={<IconFileText size={14} />}
+                    onClick={() => downloadTxt(patient, a, transcriptText(patient, a, segments, roles))}
+                  >
+                    Text (.txt)
+                  </Menu.Item>
+                  <Menu.Item
+                    leftSection={<IconPrinter size={14} />}
+                    onClick={() => printPdf(patient, a, transcriptText(patient, a, segments, roles))}
+                  >
+                    PDF
+                  </Menu.Item>
                 </Menu.Dropdown>
               </Menu>
               {/* blocked until every timestamp is back in order */}
