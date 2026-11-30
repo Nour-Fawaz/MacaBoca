@@ -10,7 +10,10 @@ export function AssessmentsPage() {
 
   return (
     <>
-      <PageHeader title="Assessments" subtitle="All assessments across your patients" />
+      <PageHeader
+        title="Assessments"
+        subtitle={`${assessments.length} assessments · ${assessments.filter((a) => !a.reviewed).length} not reviewed`}
+      />
       <AssessmentTable title="All assessments" assessments={assessments} patientName={(a) => owner.get(a.id) ?? ''} />
     </>
   );
