@@ -1,4 +1,4 @@
-// fake data until there's a backend
+// mock data
 
 export type Result = 'correct' | 'incorrect' | 'manual';
 export type Role = 'Experimenter' | 'Child' | 'Parent' | 'System' | 'Multiple speakers' | 'Others';
@@ -8,14 +8,14 @@ export type Question = {
   num: number;
   task: string;
   domain: string;
-  start: number; // seconds into the recording
+  start: number;
   prompt: string;
   target: string;
   answer: string;
   result: Result;
-  manual: boolean; // result was set by the clinician
+  manual: boolean;
   verified: boolean;
-  flag?: string; // reason it was flagged
+  flag?: string;
   note: string;
 };
 
@@ -32,6 +32,7 @@ export type Assessment = {
   transcribed: boolean;
   notes: string;
   questions: Question[];
+  segments?: Segment[];
 };
 
 export type Report = {

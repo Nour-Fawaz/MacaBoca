@@ -24,6 +24,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     updateAssessment: (id, patch) => mapAssessment(id, (a) => ({ ...a, ...patch })),
     updateQuestion: (id, num, patch) =>
       mapAssessment(id, (a) => ({ ...a, questions: a.questions.map((q) => (q.num === num ? { ...q, ...patch } : q)) })),
+    saveTranscript: (id, segments) =>
+      mapAssessment(id, (a) => {
+        const chunks = new Set(segments.map((s) => s.chunk));
+        const kept = (a.segments ?? []).filter((s) => !chunks.has(s.chunk));
+        return { ...a, transcribed: true, segments: [...kept, ...segments].sort((x, y) => x.start - y.start) };
+      }),
   };
 
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;

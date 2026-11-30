@@ -17,7 +17,7 @@ export function SafaPage() {
 
 function SafaView({ id }: { id?: string }) {
   const navigate = useNavigate();
-  const { findAssessment } = useStore();
+  const { findAssessment, saveTranscript } = useStore();
   const found = findAssessment(id);
   // workflow b (?mode=full) skips select and transcribes everything; workflow c starts at select
   const full = useSearchParams()[0].get('mode') === 'full';
@@ -26,19 +26,27 @@ function SafaView({ id }: { id?: string }) {
   const allSegments = useMemo(() => (found ? segmentsFor(found.assessment) : []), [found]);
   const originals = useMemo(() => Object.fromEntries(allSegments.map((s) => [s.id, s])), [allSegments]);
 
-  const [step, setStep] = useState(full ? 1 : 0);
+  const saved = found?.assessment.segments ?? [];
+  const savedChunks = new Set(saved.map((s) => s.chunk));
+  const loadSegments = (ids: number[]) => [
+    ...saved.filter((s) => ids.includes(s.chunk)),
+    ...allSegments.filter((s) => ids.includes(s.chunk) && !savedChunks.has(s.chunk)),
+  ];
+  const firstStep = (ids: number[]) => (ids.every((c) => savedChunks.has(c)) ? 3 : 1);
+
+  const [step, setStep] = useState(() => (full ? firstStep(chunks.map((c) => c.id)) : 0));
   const [selected, setSelected] = useState<number[]>(() => (full ? chunks.map((c) => c.id) : []));
   const [roles, setRoles] = useState<Record<string, Role | undefined>>(
     Object.fromEntries(detected.map((s) => [s.id, s.role])),
   );
-  const [segments, setSegments] = useState<Segment[]>(() => (full ? allSegments : []));
+  const [segments, setSegments] = useState<Segment[]>(() => (full ? loadSegments(chunks.map((c) => c.id)) : []));
   const [dialog, setDialog] = useState(false);
   const review = useRef<{ nextUnverified: () => void }>(null);
 
   const picked = chunks.filter((c) => selected.includes(c.id));
   const startTranscribe = () => {
-    setSegments(allSegments.filter((s) => selected.includes(s.chunk)));
-    setStep(1);
+    setSegments(loadSegments(selected));
+    setStep(firstStep(selected));
   };
   const doneTranscribing = useCallback(() => setStep(2), []);
   // full mode has no select step to go back to
@@ -125,6 +133,10 @@ function SafaView({ id }: { id?: string }) {
           review.current?.nextUnverified();
         }}
         onComplete={() => {
+          saveTranscript(
+            a.id,
+            segments.map((s) => ({ ...s, role: s.role ?? roles[s.speaker] })),
+          );
           setStep(4);
           navigate(`/assessments/${a.id}`);
         }}
