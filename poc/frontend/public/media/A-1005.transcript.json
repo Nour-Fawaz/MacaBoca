@@ -1,0 +1,513 @@
+{
+  "assessmentId": "A-1005",
+  "media": "/media/lily-chen-A-1005.mp4",
+  "duration": 31.5,
+  "language": "en",
+  "models": {
+    "asr": "faster-whisper small",
+    "diarization": "pyannote/speaker-diarization-3.1"
+  },
+  "speakers": [
+    {
+      "id": "SPEAKER_00",
+      "sample": "What do you use to brush your teeth?"
+    },
+    {
+      "id": "SPEAKER_01",
+      "sample": "dog running fast."
+    },
+    {
+      "id": "SPEAKER_02",
+      "sample": "The dog... is running."
+    }
+  ],
+  "segments": [
+    {
+      "id": "s-0001",
+      "chunk": 1,
+      "start": 0.8,
+      "end": 3.1,
+      "speaker": "SPEAKER_00",
+      "text": "Hi Lily, are you ready to start?",
+      "language": "en",
+      "confidence": 0.95,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 0.8,
+          "end": 1.08,
+          "word": "Hi",
+          "probability": 0.97
+        },
+        {
+          "start": 1.13,
+          "end": 1.41,
+          "word": "Lily,",
+          "probability": 0.91
+        },
+        {
+          "start": 1.46,
+          "end": 1.74,
+          "word": "are",
+          "probability": 0.95
+        },
+        {
+          "start": 1.79,
+          "end": 2.06,
+          "word": "you",
+          "probability": 0.96
+        },
+        {
+          "start": 2.11,
+          "end": 2.39,
+          "word": "ready",
+          "probability": 0.94
+        },
+        {
+          "start": 2.44,
+          "end": 2.72,
+          "word": "to",
+          "probability": 0.97
+        },
+        {
+          "start": 2.77,
+          "end": 3.1,
+          "word": "start?",
+          "probability": 0.93
+        }
+      ]
+    },
+    {
+      "id": "s-0002",
+      "chunk": 1,
+      "start": 3.6,
+      "end": 4.2,
+      "speaker": "SPEAKER_01",
+      "text": "Yes.",
+      "language": "en",
+      "confidence": 0.86,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 3.6,
+          "end": 4.2,
+          "word": "Yes.",
+          "probability": 0.86
+        }
+      ]
+    },
+    {
+      "id": "s-0003",
+      "chunk": 1,
+      "start": 5.0,
+      "end": 7.4,
+      "speaker": "SPEAKER_00",
+      "text": "What is this a picture of?",
+      "language": "en",
+      "confidence": 0.94,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 5.0,
+          "end": 5.35,
+          "word": "What",
+          "probability": 0.96
+        },
+        {
+          "start": 5.4,
+          "end": 5.75,
+          "word": "is",
+          "probability": 0.97
+        },
+        {
+          "start": 5.8,
+          "end": 6.15,
+          "word": "this",
+          "probability": 0.95
+        },
+        {
+          "start": 6.2,
+          "end": 6.55,
+          "word": "a",
+          "probability": 0.92
+        },
+        {
+          "start": 6.6,
+          "end": 6.95,
+          "word": "picture",
+          "probability": 0.94
+        },
+        {
+          "start": 7.0,
+          "end": 7.4,
+          "word": "of?",
+          "probability": 0.93
+        }
+      ]
+    },
+    {
+      "id": "s-0004",
+      "chunk": 1,
+      "start": 8.3,
+      "end": 9.1,
+      "speaker": "SPEAKER_01",
+      "text": "Apple.",
+      "language": "en",
+      "confidence": 0.74,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 8.3,
+          "end": 9.1,
+          "word": "Apple.",
+          "probability": 0.74
+        }
+      ]
+    },
+    {
+      "id": "s-0005",
+      "chunk": 1,
+      "start": 10.2,
+      "end": 10.6,
+      "speaker": "SPEAKER_00",
+      "text": "Good.",
+      "language": "en",
+      "confidence": 0.95,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 10.2,
+          "end": 10.6,
+          "word": "Good.",
+          "probability": 0.95
+        }
+      ]
+    },
+    {
+      "id": "s-0006",
+      "chunk": 1,
+      "start": 10.9,
+      "end": 13.0,
+      "speaker": "SPEAKER_00",
+      "text": "Can you say the dog is running fast?",
+      "language": "en",
+      "confidence": 0.94,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 10.9,
+          "end": 11.11,
+          "word": "Can",
+          "probability": 0.96
+        },
+        {
+          "start": 11.16,
+          "end": 11.38,
+          "word": "you",
+          "probability": 0.97
+        },
+        {
+          "start": 11.43,
+          "end": 11.64,
+          "word": "say",
+          "probability": 0.95
+        },
+        {
+          "start": 11.69,
+          "end": 11.9,
+          "word": "the",
+          "probability": 0.94
+        },
+        {
+          "start": 11.95,
+          "end": 12.16,
+          "word": "dog",
+          "probability": 0.93
+        },
+        {
+          "start": 12.21,
+          "end": 12.42,
+          "word": "is",
+          "probability": 0.95
+        },
+        {
+          "start": 12.47,
+          "end": 12.69,
+          "word": "running",
+          "probability": 0.92
+        },
+        {
+          "start": 12.74,
+          "end": 13.0,
+          "word": "fast?",
+          "probability": 0.91
+        }
+      ]
+    },
+    {
+      "id": "s-0007",
+      "chunk": 1,
+      "start": 13.8,
+      "end": 15.4,
+      "speaker": "SPEAKER_02",
+      "text": "The dog... is running.",
+      "language": "en",
+      "confidence": 0.52,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 13.8,
+          "end": 14.15,
+          "word": "The",
+          "probability": 0.61
+        },
+        {
+          "start": 14.2,
+          "end": 14.55,
+          "word": "dog...",
+          "probability": 0.48
+        },
+        {
+          "start": 14.6,
+          "end": 14.95,
+          "word": "is",
+          "probability": 0.55
+        },
+        {
+          "start": 15.0,
+          "end": 15.4,
+          "word": "running.",
+          "probability": 0.44
+        }
+      ]
+    },
+    {
+      "id": "s-0008",
+      "chunk": 1,
+      "start": 16.2,
+      "end": 17.6,
+      "speaker": "SPEAKER_01",
+      "text": "dog running fast.",
+      "language": "en",
+      "confidence": 0.47,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 16.2,
+          "end": 16.62,
+          "word": "dog",
+          "probability": 0.58
+        },
+        {
+          "start": 16.67,
+          "end": 17.08,
+          "word": "running",
+          "probability": 0.52
+        },
+        {
+          "start": 17.13,
+          "end": 17.6,
+          "word": "fast.",
+          "probability": 0.31
+        }
+      ]
+    },
+    {
+      "id": "s-0009",
+      "chunk": 1,
+      "start": 18.5,
+      "end": 20.9,
+      "speaker": "SPEAKER_00",
+      "text": "Point to the picture of the bird.",
+      "language": "en",
+      "confidence": 0.95,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 18.5,
+          "end": 18.79,
+          "word": "Point",
+          "probability": 0.95
+        },
+        {
+          "start": 18.84,
+          "end": 19.14,
+          "word": "to",
+          "probability": 0.97
+        },
+        {
+          "start": 19.19,
+          "end": 19.48,
+          "word": "the",
+          "probability": 0.96
+        },
+        {
+          "start": 19.53,
+          "end": 19.82,
+          "word": "picture",
+          "probability": 0.94
+        },
+        {
+          "start": 19.87,
+          "end": 20.16,
+          "word": "of",
+          "probability": 0.96
+        },
+        {
+          "start": 20.21,
+          "end": 20.51,
+          "word": "the",
+          "probability": 0.95
+        },
+        {
+          "start": 20.56,
+          "end": 20.9,
+          "word": "bird.",
+          "probability": 0.92
+        }
+      ]
+    },
+    {
+      "id": "s-0010",
+      "chunk": 1,
+      "start": 22.0,
+      "end": 22.6,
+      "speaker": "SPEAKER_01",
+      "text": "This one.",
+      "language": "en",
+      "confidence": 0.59,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 22.0,
+          "end": 22.25,
+          "word": "This",
+          "probability": 0.81
+        },
+        {
+          "start": 22.3,
+          "end": 22.6,
+          "word": "one.",
+          "probability": 0.38
+        }
+      ]
+    },
+    {
+      "id": "s-0011",
+      "chunk": 1,
+      "start": 23.8,
+      "end": 26.3,
+      "speaker": "SPEAKER_00",
+      "text": "What do you use to brush your teeth?",
+      "language": "en",
+      "confidence": 0.95,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 23.8,
+          "end": 24.06,
+          "word": "What",
+          "probability": 0.96
+        },
+        {
+          "start": 24.11,
+          "end": 24.38,
+          "word": "do",
+          "probability": 0.95
+        },
+        {
+          "start": 24.43,
+          "end": 24.69,
+          "word": "you",
+          "probability": 0.97
+        },
+        {
+          "start": 24.74,
+          "end": 25.0,
+          "word": "use",
+          "probability": 0.94
+        },
+        {
+          "start": 25.05,
+          "end": 25.31,
+          "word": "to",
+          "probability": 0.96
+        },
+        {
+          "start": 25.36,
+          "end": 25.62,
+          "word": "brush",
+          "probability": 0.93
+        },
+        {
+          "start": 25.68,
+          "end": 25.94,
+          "word": "your",
+          "probability": 0.95
+        },
+        {
+          "start": 25.99,
+          "end": 26.3,
+          "word": "teeth?",
+          "probability": 0.92
+        }
+      ]
+    },
+    {
+      "id": "s-0012",
+      "chunk": 1,
+      "start": 27.4,
+      "end": 28.3,
+      "speaker": "SPEAKER_01",
+      "text": "A brush.",
+      "language": "en",
+      "confidence": 0.55,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 27.4,
+          "end": 27.8,
+          "word": "A",
+          "probability": 0.57
+        },
+        {
+          "start": 27.85,
+          "end": 28.3,
+          "word": "brush.",
+          "probability": 0.53
+        }
+      ]
+    },
+    {
+      "id": "s-0013",
+      "chunk": 1,
+      "start": 28.9,
+      "end": 30.1,
+      "speaker": "SPEAKER_02",
+      "text": "Toothbrush, say toothbrush.",
+      "language": "en",
+      "confidence": 0.67,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 28.9,
+          "end": 29.25,
+          "word": "Toothbrush,",
+          "probability": 0.66
+        },
+        {
+          "start": 29.3,
+          "end": 29.65,
+          "word": "say",
+          "probability": 0.72
+        },
+        {
+          "start": 29.7,
+          "end": 30.1,
+          "word": "toothbrush.",
+          "probability": 0.63
+        }
+      ]
+    }
+  ]
+}
