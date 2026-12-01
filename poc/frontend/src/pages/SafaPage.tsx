@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
+import { toSegments, type TranscriptJson } from '../data/api';
 import { useStore } from '../data/store';
 import { downloadTxt, printPdf, transcriptText } from '../data/transcript';
 import { chunksFor, outOfOrder, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
@@ -18,14 +19,16 @@ export function SafaPage() {
 
 function SafaView({ id }: { id?: string }) {
   const navigate = useNavigate();
-  const { findAssessment, saveTranscript } = useStore();
+  const { findAssessment, saveTranscript, updateAssessment, setSpeakerRole } = useStore();
   const found = findAssessment(id);
+  const a0 = found?.assessment;
+  const usesPipeline = Boolean(a0?.media); // assessments with media use the real pipeline
 
   const chunks = useMemo(() => (found ? chunksFor(found.assessment) : []), [found]);
   const allSegments = useMemo(() => (found ? segmentsFor(found.assessment) : []), [found]);
-  const originals = useMemo(() => Object.fromEntries(allSegments.map((s) => [s.id, s])), [allSegments]);
+  const mockOriginals = useMemo(() => Object.fromEntries(allSegments.map((s) => [s.id, s])), [allSegments]);
 
-  const saved = found?.assessment.segments ?? [];
+  const saved = a0?.segments ?? [];
   const savedChunks = new Set(saved.map((s) => s.chunk));
   const loadSegments = (ids: number[]) => [
     ...saved.filter((s) => ids.includes(s.chunk)),
@@ -33,19 +36,40 @@ function SafaView({ id }: { id?: string }) {
   ];
   const firstStep = (ids: number[]) => (ids.every((c) => savedChunks.has(c)) ? 3 : 1);
 
-  const [step, setStep] = useState(0);
-  const [selected, setSelected] = useState<number[]>([]);
-  const [roles, setRoles] = useState<Record<string, Role | undefined>>(
-    Object.fromEntries(detected.map((s) => [s.id, s.role])),
+  // a saved transcript opens straight on Review, no stepper
+  const [reviewOnly, setReviewOnly] = useState(saved.length > 0);
+  const [step, setStep] = useState(saved.length > 0 ? 3 : 0);
+  const [selected, setSelected] = useState<number[]>(Array.from(savedChunks));
+  const [segments, setSegments] = useState<Segment[]>(saved);
+  const [pipelineOriginals, setPipelineOriginals] = useState<Record<string, Segment>>(() =>
+    Object.fromEntries(saved.map((s) => [s.id, { ...s, text: s.original }])),
   );
-  const [segments, setSegments] = useState<Segment[]>([]);
+  const [redo, setRedo] = useState(false);
   const [dialog, setDialog] = useState(false);
   const review = useRef<{ nextUnverified: () => void }>(null);
 
+  // roles live on the assessment, so they can be changed later
+  const defaultRoles = Object.fromEntries(detected.map((s) => [s.id, s.role]));
+  const roles: Record<string, Role | undefined> = { ...(usesPipeline ? {} : defaultRoles), ...a0?.speakerRoles };
+  const speakerList: { id: string; sample: string }[] = usesPipeline ? (a0?.speakers ?? []) : detected;
+  const originals = usesPipeline ? pipelineOriginals : mockOriginals;
+
   const picked = chunks.filter((c) => selected.includes(c.id));
   const startTranscribe = () => {
-    setSegments(loadSegments(selected));
-    setStep(firstStep(selected));
+    if (usesPipeline) {
+      setSegments([]);
+      setStep(1);
+      return;
+    }
+    setSegments(redo ? allSegments.filter((s) => selected.includes(s.chunk)) : loadSegments(selected));
+    setStep(redo ? 1 : firstStep(selected));
+  };
+  const retranscribe = () => {
+    setReviewOnly(false);
+    setRedo(true);
+    setSelected([]);
+    setSegments([]);
+    setStep(0);
   };
   const doneTranscribing = useCallback(() => setStep(2), []);
   const cancelTranscribing = useCallback(() => setStep(0), []);
@@ -53,6 +77,16 @@ function SafaView({ id }: { id?: string }) {
   if (!found) return <Text>Assessment not found.</Text>;
   const { patient, assessment: a } = found;
   const badOrder = outOfOrder(segments).size;
+
+  // real pipeline finished: load segments + speakers
+  const donePipeline = (t?: TranscriptJson) => {
+    if (!t) return;
+    const segs = toSegments(t);
+    setSegments(segs);
+    setPipelineOriginals(Object.fromEntries(segs.map((s) => [s.id, s])));
+    updateAssessment(a.id, { speakers: t.speakers, speakerRoles: {} });
+    setStep(2);
+  };
 
   return (
     <>
@@ -71,6 +105,11 @@ function SafaView({ id }: { id?: string }) {
                 <IconCheck size={14} />
                 <Text size="xs">All changes saved</Text>
               </Group>
+              {reviewOnly && (
+                <Button variant="default" onClick={retranscribe}>
+                  Re-transcribe
+                </Button>
+              )}
               <Menu position="bottom-end">
                 <Menu.Target>
                   <Button variant="default" rightSection={<IconChevronDown size={14} />}>
@@ -107,19 +146,28 @@ function SafaView({ id }: { id?: string }) {
         }
       />
 
-      <Stepper active={step} size="xs" mb="lg" allowNextStepsSelect={false} onStepClick={setStep}>
-        {steps.map((s) => (
-          <Stepper.Step key={s} label={s} />
-        ))}
-      </Stepper>
+      {!reviewOnly && (
+        <Stepper active={step} size="xs" mb="lg" allowNextStepsSelect={false} onStepClick={setStep}>
+          {steps.map((s) => (
+            <Stepper.Step key={s} label={s} />
+          ))}
+        </Stepper>
+      )}
 
       {step === 0 && <SafaSelect chunks={chunks} selected={selected} setSelected={setSelected} onNext={startTranscribe} />}
-      {step === 1 && <SafaTranscribe chunks={picked} onDone={doneTranscribing} onCancel={cancelTranscribing} />}
+      {step === 1 && (
+        <SafaTranscribe
+          chunks={picked}
+          assessmentId={usesPipeline ? a.id : undefined}
+          onDone={usesPipeline ? donePipeline : doneTranscribing}
+          onCancel={cancelTranscribing}
+        />
+      )}
       {step === 2 && (
         <SafaSpeakers
-          speakers={detected.map((s) => ({ ...s, role: roles[s.id] }))}
+          speakers={speakerList.map((s) => ({ ...s, role: roles[s.id] }))}
           segments={segments}
-          setRole={(sid, role) => setRoles((r) => ({ ...r, [sid]: role }))}
+          setRole={(sid, role) => setSpeakerRole(a.id, sid, role)}
           onNext={() => setStep(3)}
         />
       )}
@@ -144,10 +192,8 @@ function SafaView({ id }: { id?: string }) {
           review.current?.nextUnverified();
         }}
         onComplete={() => {
-          saveTranscript(
-            a.id,
-            segments.map((s) => ({ ...s, role: s.role ?? roles[s.speaker] })),
-          );
+          // roles stay on the assessment (speakerRoles), not baked into each segment
+          saveTranscript(a.id, segments);
           setStep(4);
           navigate(`/assessments/${a.id}`);
         }}

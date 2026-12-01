@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { findAssessmentIn, findPatientIn, patients as seed, type Assessment, type Patient } from './mock';
 import { StoreContext, type Store } from './store';
 
-const KEY = 'telac-poc-data-v2';
+const KEY = 'telac-poc-data-v3';
 
 function load(): Patient[] {
   try {
@@ -49,6 +49,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const chunks = new Set(segments.map((s) => s.chunk));
         const kept = (a.segments ?? []).filter((s) => !chunks.has(s.chunk));
         return { ...a, transcribed: true, segments: [...kept, ...segments].sort((x, y) => x.start - y.start) };
+      }),
+    setSpeakerRole: (id, speakerId, role) =>
+      mapAssessment(id, (a) => {
+        const speakerRoles = { ...(a.speakerRoles ?? {}) };
+        if (role) speakerRoles[speakerId] = role;
+        else delete speakerRoles[speakerId];
+        return { ...a, speakerRoles };
       }),
     resetData: () => setPatients(seed),
   };

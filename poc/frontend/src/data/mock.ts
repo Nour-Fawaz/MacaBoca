@@ -191,7 +191,7 @@ const handmade: Patient[] = [
     location: 'Hamilton, ON',
     email: 'parent.chen@example.com',
     assessments: [
-      assessment('A-1005', '2026-03-12', 'Language assessment A', 'English', 18, false),
+      { ...assessment('A-1005', '2026-03-12', 'Language assessment A', 'English', 18, false), media: '/media/lily-chen-A-1005.mp4' },
       assessment('A-1004', '2026-01-20', 'Language assessment B', 'Mandarin', 15, false),
       assessment('A-1003', '2025-11-03', 'Language assessment E', 'English', 14, true),
       assessment('A-1002', '2025-09-15', 'Language assessment D', 'Mandarin', 12, true),
@@ -282,9 +282,10 @@ export function reportFor(patient: Patient, a: Assessment): Report {
   );
 }
 
-// ~20 min chunks, per supervisor feedback
+export const CHUNK_SECONDS = 1200;
+// 20 min chunks
 export function chunksFor(a: Assessment): Chunk[] {
-  const size = 1170;
+  const size = CHUNK_SECONDS;
   const count = Math.ceil(a.duration / size);
   return Array.from({ length: count }, (_, i) => {
     const start = i * size;
@@ -312,7 +313,7 @@ export const speakers = [
 export function segmentsFor(a: Assessment): Segment[] {
   const out: Segment[] = [];
   for (const q of a.questions) {
-    const chunk = Math.floor(q.start / 1170) + 1;
+    const chunk = Math.floor(q.start / CHUNK_SECONDS) + 1;
     const base = { chunk, language: a.language, verified: true, lowConfidence: false, confidence: 0.92 };
     out.push({ ...base, id: `${q.num}-a`, start: q.start, end: q.start + 2, speaker: 'SPEAKER_01', text: q.prompt, original: q.prompt });
     if (q.flag === 'potential parent prompting') {

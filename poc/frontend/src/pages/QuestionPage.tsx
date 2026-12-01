@@ -92,9 +92,6 @@ function QuestionView({ id, num }: { id?: string; num: number }) {
                 <Text size="sm" c="dimmed" mt="xs">
                   Expected: {q.target}
                 </Text>
-                <Text size="xs" c="dimmed">
-                  From the transcript · answer at {formatTime(q.start + 4)}
-                </Text>
               </SectionCard>
             </Stack>
           </Grid.Col>
