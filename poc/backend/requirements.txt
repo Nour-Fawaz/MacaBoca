@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9  # file uploads
+python-dotenv>=1.0
+pyannote.audio>=3.1,<4   # 4.x renames use_auth_token, pin until we upgrade on purpose

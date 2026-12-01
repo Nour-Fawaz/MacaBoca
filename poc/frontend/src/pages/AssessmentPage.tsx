@@ -79,7 +79,7 @@ function AssessmentView({ id }: { id?: string }) {
                 markers={a.questions.map((q) => q.start)}
                 label="Assessment recording"
               />
-              <TranscriptCard assessment={a} />
+              <TranscriptCard patient={patient} assessment={a} />
               <NotesCard
                 title="Assessment notes"
                 placeholder="Notes about the assessment"

@@ -2,11 +2,12 @@ import { Anchor, Group, Progress, Stack, Text, ThemeIcon } from '@mantine/core';
 import { IconFileText } from '@tabler/icons-react';
 import { Link } from 'react-router';
 import { SectionCard } from '@molecules';
-import type { Assessment } from '../../data/mock';
+import type { Assessment, Patient } from '../../data/mock';
+import { downloadTxt, transcriptText } from '../../data/transcript';
 
-type Props = { assessment: Assessment };
+type Props = { patient: Patient; assessment: Assessment };
 
-export function TranscriptCard({ assessment: a }: Props) {
+export function TranscriptCard({ patient, assessment: a }: Props) {
   const segs = a.segments ?? [];
   const verified = segs.filter((s) => s.verified).length;
   const chunks = new Set(segs.map((s) => s.chunk)).size;
@@ -29,9 +30,16 @@ export function TranscriptCard({ assessment: a }: Props) {
                 </Text>
               )}
             </Group>
-            <Anchor component={Link} to={`/assessments/${a.id}/safa`} size="xs">
-              {a.transcribed ? 'Review in SAFA' : 'Open in SAFA'}
-            </Anchor>
+            <Group gap="md">
+              <Anchor component={Link} to={`/assessments/${a.id}/safa`} size="xs">
+                {a.transcribed ? 'Review in SAFA' : 'Open in SAFA'}
+              </Anchor>
+              {segs.length > 0 && (
+                <Anchor size="xs" onClick={() => downloadTxt(patient, a, transcriptText(patient, a, segs))}>
+                  Download .txt
+                </Anchor>
+              )}
+            </Group>
           </div>
         </Group>
         {segs.length > 0 && <Progress value={(verified / segs.length) * 100} size="sm" />}
