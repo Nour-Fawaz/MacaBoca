@@ -1,0 +1,82 @@
+[
+  {
+    "start": 0.22,
+    "end": 1.85,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 2.78,
+    "end": 3.74,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 4.4,
+    "end": 5.23,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 13.72,
+    "end": 15.74,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 24.31,
+    "end": 24.97,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 25.36,
+    "end": 26.31,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 26.93,
+    "end": 29.24,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 41.91,
+    "end": 44.34,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 50.98,
+    "end": 52.88,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 64.59,
+    "end": 66.5,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 75.02,
+    "end": 76.88,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 83.38,
+    "end": 85.47,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 92.78,
+    "end": 95.05,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 100.89,
+    "end": 102.55,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 108.39,
+    "end": 110.41,
+    "speaker": "SPEAKER_00"
+  },
+  {
+    "start": 115.88,
+    "end": 117.97,
+    "speaker": "SPEAKER_00"
+  }
+]

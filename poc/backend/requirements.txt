@@ -3,3 +3,7 @@ uvicorn[standard]>=0.30
 python-multipart>=0.0.9  # file uploads
 python-dotenv>=1.0
 pyannote.audio>=3.1,<4   # 4.x renames use_auth_token, pin until we upgrade on purpose
+torch<2.6                # pyannote 3.x can't load its models on torch 2.6+ (weights_only) or torchaudio 2.9+
+torchaudio<2.6
+huggingface_hub<1.0     # pyannote 3.x still passes use_auth_token
+pytest>=8.0

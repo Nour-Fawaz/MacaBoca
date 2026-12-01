@@ -1,0 +1,743 @@
+{
+  "assessmentId": "A-1005",
+  "media": "/media/lily-chen-A-1005.mp4",
+  "duration": 120.13,
+  "language": "en",
+  "models": {
+    "asr": "faster-whisper small",
+    "diarization": "pyannote/speaker-diarization-3.1"
+  },
+  "speakers": [
+    {
+      "id": "SPEAKER_00",
+      "sample": "The blue snake is eating apples."
+    }
+  ],
+  "segments": [
+    {
+      "id": "s-0001",
+      "chunk": 1,
+      "start": 0.0,
+      "end": 1.72,
+      "speaker": "SPEAKER_00",
+      "text": "and you will find the right picture.",
+      "language": "en",
+      "confidence": 0.87,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": "and",
+          "probability": 0.45
+        },
+        {
+          "start": 0.42,
+          "end": 0.54,
+          "word": "you",
+          "probability": 1.0
+        },
+        {
+          "start": 0.54,
+          "end": 0.68,
+          "word": "will",
+          "probability": 0.67
+        },
+        {
+          "start": 0.68,
+          "end": 0.88,
+          "word": "find",
+          "probability": 1.0
+        },
+        {
+          "start": 0.88,
+          "end": 1.06,
+          "word": "the",
+          "probability": 0.99
+        },
+        {
+          "start": 1.06,
+          "end": 1.24,
+          "word": "right",
+          "probability": 0.99
+        },
+        {
+          "start": 1.24,
+          "end": 1.72,
+          "word": "picture.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0002",
+      "chunk": 1,
+      "start": 2.42,
+      "end": 3.66,
+      "speaker": "SPEAKER_00",
+      "text": "Let's try it out.",
+      "language": "en",
+      "confidence": 0.98,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 2.42,
+          "end": 3.1,
+          "word": "Let's",
+          "probability": 0.98
+        },
+        {
+          "start": 3.1,
+          "end": 3.28,
+          "word": "try",
+          "probability": 0.99
+        },
+        {
+          "start": 3.28,
+          "end": 3.48,
+          "word": "it",
+          "probability": 0.94
+        },
+        {
+          "start": 3.48,
+          "end": 3.66,
+          "word": "out.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0003",
+      "chunk": 1,
+      "start": 4.24,
+      "end": 5.04,
+      "speaker": "SPEAKER_00",
+      "text": "Are you ready?",
+      "language": "en",
+      "confidence": 1.0,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 4.24,
+          "end": 4.58,
+          "word": "Are",
+          "probability": 0.99
+        },
+        {
+          "start": 4.58,
+          "end": 4.74,
+          "word": "you",
+          "probability": 1.0
+        },
+        {
+          "start": 4.74,
+          "end": 5.04,
+          "word": "ready?",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0004",
+      "chunk": 1,
+      "start": 13.14,
+      "end": 15.68,
+      "speaker": "SPEAKER_00",
+      "text": "The picture is on the bed.",
+      "language": "en",
+      "confidence": 0.99,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 13.14,
+          "end": 13.82,
+          "word": "The",
+          "probability": 0.97
+        },
+        {
+          "start": 13.82,
+          "end": 14.24,
+          "word": "picture",
+          "probability": 1.0
+        },
+        {
+          "start": 14.24,
+          "end": 14.66,
+          "word": "is",
+          "probability": 1.0
+        },
+        {
+          "start": 14.66,
+          "end": 15.06,
+          "word": "on",
+          "probability": 0.97
+        },
+        {
+          "start": 15.06,
+          "end": 15.28,
+          "word": "the",
+          "probability": 1.0
+        },
+        {
+          "start": 15.28,
+          "end": 15.68,
+          "word": "bed.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0005",
+      "chunk": 1,
+      "start": 23.76,
+      "end": 24.86,
+      "speaker": "SPEAKER_00",
+      "text": "Keep it up.",
+      "language": "en",
+      "confidence": 0.99,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 23.76,
+          "end": 24.44,
+          "word": "Keep",
+          "probability": 0.98
+        },
+        {
+          "start": 24.44,
+          "end": 24.58,
+          "word": "it",
+          "probability": 1.0
+        },
+        {
+          "start": 24.58,
+          "end": 24.86,
+          "word": "up.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0006",
+      "chunk": 1,
+      "start": 25.36,
+      "end": 26.18,
+      "speaker": "SPEAKER_00",
+      "text": "Let's do some more.",
+      "language": "en",
+      "confidence": 1.0,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 25.36,
+          "end": 25.64,
+          "word": "Let's",
+          "probability": 1.0
+        },
+        {
+          "start": 25.64,
+          "end": 25.74,
+          "word": "do",
+          "probability": 1.0
+        },
+        {
+          "start": 25.74,
+          "end": 25.9,
+          "word": "some",
+          "probability": 1.0
+        },
+        {
+          "start": 25.9,
+          "end": 26.18,
+          "word": "more.",
+          "probability": 0.99
+        }
+      ]
+    },
+    {
+      "id": "s-0007",
+      "chunk": 1,
+      "start": 26.8,
+      "end": 29.02,
+      "speaker": "SPEAKER_00",
+      "text": "Press the start button to keep going.",
+      "language": "en",
+      "confidence": 0.95,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 26.8,
+          "end": 27.14,
+          "word": "Press",
+          "probability": 0.99
+        },
+        {
+          "start": 27.14,
+          "end": 27.42,
+          "word": "the",
+          "probability": 1.0
+        },
+        {
+          "start": 27.42,
+          "end": 27.6,
+          "word": "start",
+          "probability": 0.67
+        },
+        {
+          "start": 27.6,
+          "end": 28.06,
+          "word": "button",
+          "probability": 1.0
+        },
+        {
+          "start": 28.06,
+          "end": 28.44,
+          "word": "to",
+          "probability": 0.98
+        },
+        {
+          "start": 28.44,
+          "end": 28.66,
+          "word": "keep",
+          "probability": 1.0
+        },
+        {
+          "start": 28.66,
+          "end": 29.02,
+          "word": "going.",
+          "probability": 0.99
+        }
+      ]
+    },
+    {
+      "id": "s-0008",
+      "chunk": 1,
+      "start": 41.22,
+      "end": 44.02,
+      "speaker": "SPEAKER_00",
+      "text": "The blue snake is eating apples.",
+      "language": "en",
+      "confidence": 0.93,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 41.22,
+          "end": 42.02,
+          "word": "The",
+          "probability": 0.64
+        },
+        {
+          "start": 42.02,
+          "end": 42.34,
+          "word": "blue",
+          "probability": 0.94
+        },
+        {
+          "start": 42.34,
+          "end": 42.66,
+          "word": "snake",
+          "probability": 0.99
+        },
+        {
+          "start": 42.66,
+          "end": 43.06,
+          "word": "is",
+          "probability": 0.99
+        },
+        {
+          "start": 43.06,
+          "end": 43.44,
+          "word": "eating",
+          "probability": 1.0
+        },
+        {
+          "start": 43.44,
+          "end": 44.02,
+          "word": "apples.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0009",
+      "chunk": 1,
+      "start": 50.3,
+      "end": 52.5,
+      "speaker": "SPEAKER_00",
+      "text": "The girl has the apples.",
+      "language": "en",
+      "confidence": 0.99,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 50.3,
+          "end": 51.1,
+          "word": "The",
+          "probability": 0.99
+        },
+        {
+          "start": 51.1,
+          "end": 51.42,
+          "word": "girl",
+          "probability": 1.0
+        },
+        {
+          "start": 51.42,
+          "end": 51.86,
+          "word": "has",
+          "probability": 1.0
+        },
+        {
+          "start": 51.86,
+          "end": 52.12,
+          "word": "the",
+          "probability": 0.99
+        },
+        {
+          "start": 52.12,
+          "end": 52.5,
+          "word": "apples.",
+          "probability": 0.99
+        }
+      ]
+    },
+    {
+      "id": "s-0010",
+      "chunk": 1,
+      "start": 56.08,
+      "end": 57.08,
+      "speaker": "SPEAKER_00",
+      "text": "The apples.",
+      "language": "en",
+      "confidence": 0.36,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 56.08,
+          "end": 57.08,
+          "word": "The",
+          "probability": 0.73
+        },
+        {
+          "start": 57.08,
+          "end": 57.08,
+          "word": "apples.",
+          "probability": 0.0
+        }
+      ]
+    },
+    {
+      "id": "s-0011",
+      "chunk": 1,
+      "start": 64.22,
+      "end": 66.24,
+      "speaker": "SPEAKER_00",
+      "text": "The farmer has the pumpkin.",
+      "language": "en",
+      "confidence": 0.78,
+      "lowConfidence": true,
+      "words": [
+        {
+          "start": 64.22,
+          "end": 64.72,
+          "word": "The",
+          "probability": 0.91
+        },
+        {
+          "start": 64.72,
+          "end": 65.18,
+          "word": "farmer",
+          "probability": 0.02
+        },
+        {
+          "start": 65.18,
+          "end": 65.68,
+          "word": "has",
+          "probability": 0.99
+        },
+        {
+          "start": 65.68,
+          "end": 65.92,
+          "word": "the",
+          "probability": 0.98
+        },
+        {
+          "start": 65.92,
+          "end": 66.24,
+          "word": "pumpkin.",
+          "probability": 0.99
+        }
+      ]
+    },
+    {
+      "id": "s-0012",
+      "chunk": 1,
+      "start": 74.32,
+      "end": 76.66,
+      "speaker": "SPEAKER_00",
+      "text": "The girl makes the cakes.",
+      "language": "en",
+      "confidence": 0.85,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 74.32,
+          "end": 75.16,
+          "word": "The",
+          "probability": 0.71
+        },
+        {
+          "start": 75.16,
+          "end": 75.56,
+          "word": "girl",
+          "probability": 0.71
+        },
+        {
+          "start": 75.56,
+          "end": 76.0,
+          "word": "makes",
+          "probability": 0.95
+        },
+        {
+          "start": 76.0,
+          "end": 76.3,
+          "word": "the",
+          "probability": 0.99
+        },
+        {
+          "start": 76.3,
+          "end": 76.66,
+          "word": "cakes.",
+          "probability": 0.9
+        }
+      ]
+    },
+    {
+      "id": "s-0013",
+      "chunk": 1,
+      "start": 83.1,
+      "end": 85.4,
+      "speaker": "SPEAKER_00",
+      "text": "The cat plays with the ball.",
+      "language": "en",
+      "confidence": 0.99,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 83.1,
+          "end": 83.52,
+          "word": "The",
+          "probability": 0.99
+        },
+        {
+          "start": 83.52,
+          "end": 83.94,
+          "word": "cat",
+          "probability": 0.99
+        },
+        {
+          "start": 83.94,
+          "end": 84.44,
+          "word": "plays",
+          "probability": 0.99
+        },
+        {
+          "start": 84.44,
+          "end": 84.8,
+          "word": "with",
+          "probability": 1.0
+        },
+        {
+          "start": 84.8,
+          "end": 85.04,
+          "word": "the",
+          "probability": 1.0
+        },
+        {
+          "start": 85.04,
+          "end": 85.4,
+          "word": "ball.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0014",
+      "chunk": 1,
+      "start": 91.98,
+      "end": 94.6,
+      "speaker": "SPEAKER_00",
+      "text": "The squirrel has the flowers.",
+      "language": "en",
+      "confidence": 0.93,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 91.98,
+          "end": 92.92,
+          "word": "The",
+          "probability": 0.73
+        },
+        {
+          "start": 92.92,
+          "end": 93.38,
+          "word": "squirrel",
+          "probability": 0.98
+        },
+        {
+          "start": 93.38,
+          "end": 93.88,
+          "word": "has",
+          "probability": 0.99
+        },
+        {
+          "start": 93.88,
+          "end": 94.12,
+          "word": "the",
+          "probability": 0.98
+        },
+        {
+          "start": 94.12,
+          "end": 94.6,
+          "word": "flowers.",
+          "probability": 0.99
+        }
+      ]
+    },
+    {
+      "id": "s-0015",
+      "chunk": 1,
+      "start": 100.12,
+      "end": 102.46,
+      "speaker": "SPEAKER_00",
+      "text": "The duck has the leaf.",
+      "language": "en",
+      "confidence": 0.96,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 100.12,
+          "end": 101.06,
+          "word": "The",
+          "probability": 0.99
+        },
+        {
+          "start": 101.06,
+          "end": 101.34,
+          "word": "duck",
+          "probability": 0.99
+        },
+        {
+          "start": 101.34,
+          "end": 101.88,
+          "word": "has",
+          "probability": 1.0
+        },
+        {
+          "start": 101.88,
+          "end": 102.16,
+          "word": "the",
+          "probability": 0.99
+        },
+        {
+          "start": 102.16,
+          "end": 102.46,
+          "word": "leaf.",
+          "probability": 0.85
+        }
+      ]
+    },
+    {
+      "id": "s-0016",
+      "chunk": 1,
+      "start": 107.68,
+      "end": 110.06,
+      "speaker": "SPEAKER_00",
+      "text": "The horse eats the carrots.",
+      "language": "en",
+      "confidence": 0.99,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 107.68,
+          "end": 108.54,
+          "word": "The",
+          "probability": 0.99
+        },
+        {
+          "start": 108.54,
+          "end": 109.0,
+          "word": "horse",
+          "probability": 0.99
+        },
+        {
+          "start": 109.0,
+          "end": 109.4,
+          "word": "eats",
+          "probability": 0.95
+        },
+        {
+          "start": 109.4,
+          "end": 109.7,
+          "word": "the",
+          "probability": 1.0
+        },
+        {
+          "start": 109.7,
+          "end": 110.06,
+          "word": "carrots.",
+          "probability": 1.0
+        }
+      ]
+    },
+    {
+      "id": "s-0017",
+      "chunk": 1,
+      "start": 115.08,
+      "end": 117.82,
+      "speaker": "SPEAKER_00",
+      "text": "The fox points at the tree.",
+      "language": "en",
+      "confidence": 0.93,
+      "lowConfidence": false,
+      "words": [
+        {
+          "start": 115.08,
+          "end": 116.0,
+          "word": "The",
+          "probability": 0.74
+        },
+        {
+          "start": 116.0,
+          "end": 116.46,
+          "word": "fox",
+          "probability": 0.91
+        },
+        {
+          "start": 116.46,
+          "end": 116.96,
+          "word": "points",
+          "probability": 0.96
+        },
+        {
+          "start": 116.96,
+          "end": 117.4,
+          "word": "at",
+          "probability": 0.99
+        },
+        {
+          "start": 117.4,
+          "end": 117.54,
+          "word": "the",
+          "probability": 0.99
+        },
+        {
+          "start": 117.54,
+          "end": 117.82,
+          "word": "tree.",
+          "probability": 1.0
+        }
+      ]
+    }
+  ]
+}

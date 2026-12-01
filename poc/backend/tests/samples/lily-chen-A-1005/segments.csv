@@ -1,0 +1,18 @@
+id,chunk,start,end,speaker,confidence,lowConfidence,text
+s-0001,1,0.0,1.72,SPEAKER_00,0.87,False,and you will find the right picture.
+s-0002,1,2.42,3.66,SPEAKER_00,0.98,False,Let's try it out.
+s-0003,1,4.24,5.04,SPEAKER_00,1.0,False,Are you ready?
+s-0004,1,13.14,15.68,SPEAKER_00,0.99,False,The picture is on the bed.
+s-0005,1,23.76,24.86,SPEAKER_00,0.99,False,Keep it up.
+s-0006,1,25.36,26.18,SPEAKER_00,1.0,False,Let's do some more.
+s-0007,1,26.8,29.02,SPEAKER_00,0.95,False,Press the start button to keep going.
+s-0008,1,41.22,44.02,SPEAKER_00,0.93,False,The blue snake is eating apples.
+s-0009,1,50.3,52.5,SPEAKER_00,0.99,False,The girl has the apples.
+s-0010,1,56.08,57.08,SPEAKER_00,0.36,True,The apples.
+s-0011,1,64.22,66.24,SPEAKER_00,0.78,True,The farmer has the pumpkin.
+s-0012,1,74.32,76.66,SPEAKER_00,0.85,False,The girl makes the cakes.
+s-0013,1,83.1,85.4,SPEAKER_00,0.99,False,The cat plays with the ball.
+s-0014,1,91.98,94.6,SPEAKER_00,0.93,False,The squirrel has the flowers.
+s-0015,1,100.12,102.46,SPEAKER_00,0.96,False,The duck has the leaf.
+s-0016,1,107.68,110.06,SPEAKER_00,0.99,False,The horse eats the carrots.
+s-0017,1,115.08,117.82,SPEAKER_00,0.93,False,The fox points at the tree.
