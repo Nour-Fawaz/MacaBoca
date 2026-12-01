@@ -44,6 +44,9 @@ export type Assessment = {
   notes: string;
   questions: Question[];
   segments?: Segment[];
+  media?: string; // url of the recording, e.g. /media/lily-chen-A-1005.mp4
+  speakers?: Speaker[]; // detected by diarization
+  speakerRoles?: Record<string, Role>; // speaker id -> role, applies to all of that speaker's segments
   report?: ReportContent;
   reportSavedAt?: string;
 };
@@ -79,17 +82,27 @@ export type Chunk = {
   questions: Question[];
 };
 
+// one word from whisper (word_timestamps=True)
+export type Word = { start: number; end: number; word: string; probability: number };
+
+// one detected speaker; sample is their longest sentence
+export type Speaker = { id: string; sample: string };
+
+// one sentence of the transcript
 export type Segment = {
   id: string;
   chunk: number;
-  start: number;
+  start: number; // seconds
+  end: number; // seconds
   speaker: string; // detected speaker id
   role?: Role;
   text: string;
   original: string;
   language: string;
+  confidence: number; // 0-1, mean word probability from whisper
   lowConfidence: boolean;
   verified: boolean;
+  words?: Word[];
 };
 
 export const clinician = 'Dr. Irene Yuan';
@@ -300,25 +313,27 @@ export function segmentsFor(a: Assessment): Segment[] {
   const out: Segment[] = [];
   for (const q of a.questions) {
     const chunk = Math.floor(q.start / 1170) + 1;
-    const base = { chunk, language: a.language, verified: true, lowConfidence: false };
-    out.push({ ...base, id: `${q.num}-a`, start: q.start, speaker: 'SPEAKER_01', text: q.prompt, original: q.prompt });
+    const base = { chunk, language: a.language, verified: true, lowConfidence: false, confidence: 0.92 };
+    out.push({ ...base, id: `${q.num}-a`, start: q.start, end: q.start + 2, speaker: 'SPEAKER_01', text: q.prompt, original: q.prompt });
     if (q.flag === 'potential parent prompting') {
       const text = 'the dog... is running';
-      out.push({ ...base, id: `${q.num}-b`, start: q.start + 2, speaker: 'SPEAKER_03', text, original: text, verified: false, lowConfidence: true });
+      out.push({ ...base, id: `${q.num}-b`, start: q.start + 2, end: q.start + 4, speaker: 'SPEAKER_03', text, original: text, verified: false, lowConfidence: true, confidence: 0.48 });
     }
     if (q.flag === 'potential background interference') {
       const text = '[background speech]';
-      out.push({ ...base, id: `${q.num}-b`, start: q.start + 2, speaker: 'SPEAKER_04', text, original: text, verified: false, lowConfidence: true });
+      out.push({ ...base, id: `${q.num}-b`, start: q.start + 2, end: q.start + 4, speaker: 'SPEAKER_04', text, original: text, verified: false, lowConfidence: true, confidence: 0.35 });
     }
     out.push({
       ...base,
       id: `${q.num}-c`,
       start: q.start + 4,
+      end: q.start + 6,
       speaker: 'SPEAKER_02',
       text: q.answer,
       original: q.answer,
       verified: q.verified,
       lowConfidence: !q.verified,
+      confidence: q.verified ? 0.88 : 0.54,
     });
   }
   return out;
