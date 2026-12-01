@@ -32,10 +32,10 @@ export function TranscriptCard({ patient, assessment: a }: Props) {
             </Group>
             <Group gap="md">
               <Anchor component={Link} to={`/assessments/${a.id}/safa`} size="xs">
-                {a.transcribed ? 'Review in SAFA' : 'Open in SAFA'}
+                {segs.length > 0 ? 'Review transcript' : a.transcribed ? 'Review in SAFA' : 'Open in SAFA'}
               </Anchor>
               {segs.length > 0 && (
-                <Anchor size="xs" onClick={() => downloadTxt(patient, a, transcriptText(patient, a, segs))}>
+                <Anchor size="xs" onClick={() => downloadTxt(patient, a, transcriptText(patient, a, segs, a.speakerRoles ?? {}))}>
                   Download .txt
                 </Anchor>
               )}
