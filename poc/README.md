@@ -53,7 +53,14 @@ cp .env.example .env
 
 then paste ur token after `HF_TOKEN=` in `.env`. don't commit it, `.env` is gitignored already
 
-### 4. run it
+### 4. transcription setup
+
+- install ffmpeg: `sudo apt install ffmpeg` (mac: `brew install ffmpeg`)
+- `faster-whisper` is in `requirements.txt`, so if you set up before it was added, run `pip install -r requirements.txt` again
+- put the test video at `poc/frontend/public/media/lily-chen-A-1005.mp4`. it's gitignored, never commit videos or audio
+- whisper runs on cpu (int8). the `small` model downloads on the first run, then a 2 min video takes about a minute
+
+### 5. run it
 
 ```bash
 uvicorn app.main:app --reload --port 8000
