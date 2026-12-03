@@ -370,66 +370,52 @@ M11 & EXPO Demonstration & Apr 6 \\
 \end{table}
 
 \section{Proof of Concept Demonstration Plan}
-The proof of concept (POC) is a front-end demonstration of the clinician workflow in
-MERLS: how a clinician navigates between pages, what each page displays, and how SAFA
-fits into the workflow. It runs on mock data with no backend. Uploading recordings,
-hosting Whisper, and the transcription pipeline are \textbf{not} part of the POC, and
-changes are kept only in the browser.
+The proof of concept (POC) is a minimal demonstration of the clinician workflow in
+TeLaC. It covers how a clinician navigates between the main pages, what each page displays, and how SAFA
+fits into the workflow. It runs a short recording through Whisper and pyannote on a
+team member's laptop to produce the transcript shown in SAFA. Mock data is used anywhere else on the pages and all information is kept in the browser cache.
 
 The POC demonstrates the following workflow:
 
 \begin{enumerate}
-  \item \textbf{Patients.} After signing in (no real authentication), the clinician
-  searches their patient list and opens a patient's page, which shows their profile,
+  \item \textbf{Patients.} After signing in (no real authentication currently), the clinician
+  searches their patient list and opens a patient's page. The patient page shows their profile,
   a chart of scores across past assessments, and their assessments and reports.
   \item \textbf{Assessment overview.} The assessment page shows the recording with
   question markers, a results summary (score and the number of verified, unverified,
   and flagged questions), and a list of questions with their results, timestamps, and
-  interference flags. Clicking a timestamp seeks the player.
+  interference flags.
   \item \textbf{Question review.} Each question shows the prompt, expected answer, and
   the child's answer from the transcript. The clinician marks it correct or incorrect,
   adds notes, verifies it, and moves between questions.
   \item \textbf{SAFA.} From the assessment, the clinician selects time chunks of the
-  recording, assigns roles to detected speakers, and reviews the time-coded transcript:
-  editing segments, verifying them, and seeking the player by clicking a segment. The
-  transcription step is simulated. Once complete, the clinician returns to the
-  assessment.
-  \item \textbf{Report.} The clinician opens an editable report covering patient
+  recording, assigns roles to detected speakers, and reviews the time-coded transcript. They should be able to 
+  verify segments. 
+  \item \textbf{Report.} The clinician opens a generated report covering patient
   background, findings by clinical domain, responses, flagged items, and
   recommendations. PDF export is not implemented.
 \end{enumerate}
 
 \subsection*{Risks Addressed by the POC}
 \begin{itemize}
-  \item \textbf{Integrating SAFA into MERLS.} SAFA was built as a standalone desktop
-  tool. If it does not fit into the platform's navigation, clinicians will have to
-  transfer files manually. The POC shows SAFA opened from an assessment, working on
-  that assessment's data, and returning to it when complete.
-
-  \item \textbf{Showing the right information on each page.} Each page shows a
-  different view of the same assessment. If these views are inconsistent or do not
-  match how clinicians review an assessment, the workflows in the SRS will not be
-  usable. The POC builds every page from one shared data model, which also serves as a
-  draft for the backend, and will be walked through with our supervisor and the
-  research team to gather feedback before Rev~0.
-
-  \item \textbf{Keeping the video and transcript synchronized.} If they drift apart,
-  clinicians may edit the wrong segment. The POC demonstrates the intended interaction
-  (seeking from timestamps and highlighting the segment under the playhead) using a
-  simulated player; measuring real playback delay is deferred until media hosting is
-  in place.
+  \item \textbf{Getting a usable transcript.} SAFA depends on a time-coded transcript
+  with speaker labels. The POC checks that Whisper returns a transcript that is
+  actually usable.
+  \item \textbf{Assigning speaker roles.} The POC must demonstrate that speakers are detected in recorded assessments and are able to be assigned to a predefined role.
+  It must show that pyannote can be integrated from the automatic speech recognition (ASR) pipeline developed by Dr.~Wu's team (the original developers of SAFA), and that it can match
+  speakers to the time segments in that transcript.
 \end{itemize}
 
 \subsection*{Risks Deferred Past the POC}
 The following will be addressed during module implementation for Rev~0:
 \begin{itemize}
-  \item \textbf{Transcription pipeline}: uploading recordings and hosting Whisper to
-  produce time-coded transcripts with speaker and language labels in the supported
-  languages.
-  \item \textbf{Automatic markers}: the accuracy of detected speaker turns, language
-  changes, tasks, and interference, which requires real model output.
-  \item \textbf{Patient data protection}: authentication, per-clinician access control,
-  and encryption.
+  \item \textbf{Hosting Whisper}: running transcription on a server rather than a
+  team member's own laptop.
+  \item \textbf{Patient data protection}: proper storage, authentication, and
+  encryption.
+  \item \textbf{Video and transcript synchronization}: syncing the video with the
+  transcript's time segments so clinicians can jump between parts of the recording.
+  \item \textbf{Detailed report editing}: support for multiple edits to parts of the report, saving progress, and allowing review + signatures 
 \end{itemize}
 
 \noindent Failing to make progress on these risks could have minor or major
