@@ -1,8 +1,8 @@
-import { Badge, Button, Grid, Group, Paper, Progress, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Tooltip } from '@mantine/core';
+import { Badge, Box, Button, Group, Paper, Progress, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Tooltip } from '@mantine/core';
 import { IconAlertTriangle, IconCheck, IconPencil } from '@tabler/icons-react';
-import { Fragment, useImperativeHandle, useMemo, useState, type Ref, type Dispatch, type SetStateAction } from 'react';
+import { Fragment, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref, type Dispatch, type SetStateAction } from 'react';
 import { formatTime, outOfOrder, type Assessment, type Chunk, type Role, type Segment } from '../../../data/mock';
-import { RecordingPlayer } from '../RecordingPlayer';
+import { RecordingPlayer, type PlayerHandle } from '../RecordingPlayer';
 import { SegmentEditor } from './SegmentEditor';
 
 type Props = {
@@ -23,6 +23,8 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
   const [speaker, setSpeaker] = useState('all');
   const [open, setOpen] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const player = useRef<PlayerHandle>(null);
+  const list = useRef<HTMLDivElement>(null); // the transcript's scroll box
 
   const roleOf = (s: Segment) => s.role ?? speakerRoles[s.speaker];
   const badOrder = outOfOrder(segments);
@@ -63,13 +65,25 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
 
   useImperativeHandle(ref, () => ({ nextUnverified }));
 
+  // keep the sentence being spoken in the middle of the transcript while playing
+  useEffect(() => {
+    const row = playing && document.getElementById(`seg-${playing}`);
+    const box = list.current;
+    if (!isPlaying || !row || !box) return;
+    const offset = row.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    box.scrollTo({ top: box.scrollTop + offset - box.clientHeight / 2, behavior: 'smooth' });
+  }, [playing, isPlaying]);
+
   const taskOf = (s: Segment) => a.questions.find((q) => `${q.num}` === s.id.split('-')[0]);
 
   return (
-    <Grid>
-      <Grid.Col span={{ base: 12, md: 4 }}>
-        <Stack style={{ position: 'sticky', top: 16 }}>
+    <Stack>
+      {/* big video on top, transcript below */}
+      <Box maw={760} w="100%" mx="auto">
+        <Stack>
           <RecordingPlayer
+            ref={player}
+            media={a.media}
             duration={a.duration}
             time={time}
             setTime={setTime}
@@ -90,9 +104,9 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
             <Progress value={(counts.verified / Math.max(1, counts.all)) * 100} size="sm" />
           </div>
         </Stack>
-      </Grid.Col>
+      </Box>
 
-      <Grid.Col span={{ base: 12, md: 8 }}>
+      <div>
         <Group justify="space-between" mb="md">
           <SegmentedControl
             size="xs"
@@ -124,7 +138,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
           </Group>
         </Group>
 
-        <ScrollArea h="calc(100vh - 230px)" offsetScrollbars type="auto">
+        <ScrollArea h={480} offsetScrollbars type="auto" viewportRef={list}>
           <Stack>
           {chunks.map((c) => {
             const inChunk = segments.filter((s) => s.chunk === c.id);
@@ -191,7 +205,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                     role={roleOf(s)}
                                     original={{ start: originals[s.id].start, role: speakerRoles[s.speaker] }}
                                     update={(patch) => update(s.id, patch)}
-                                    onReplay={() => setTime(s.start)}
+                                    onReplay={() => player.current?.playRange(s.start, s.end)}
                                     orderError={badOrder.get(s.id)}
                                     onVerify={() => {
                                       update(s.id, { verified: true });
@@ -253,8 +267,8 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
           })}
           </Stack>
         </ScrollArea>
-      </Grid.Col>
-    </Grid>
+      </div>
+    </Stack>
   );
 }
 
