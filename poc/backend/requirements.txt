@@ -7,3 +7,4 @@ torch<2.6                # pyannote 3.x checkpoints fail torch 2.6's weights_onl
 torchaudio<2.6           # and use torchaudio.AudioMetaData, removed in 2.9
 huggingface_hub<1.0      # 1.x drops use_auth_token, which pyannote 3.x passes
 faster-whisper>=1.0
+pytest>=8.0

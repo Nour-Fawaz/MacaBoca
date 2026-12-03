@@ -73,6 +73,7 @@ function AssessmentView({ id }: { id?: string }) {
           <Grid.Col span={{ base: 12, md: 5 }}>
             <Stack>
               <RecordingPlayer
+                media={a.media}
                 duration={a.duration}
                 time={time}
                 setTime={setTime}

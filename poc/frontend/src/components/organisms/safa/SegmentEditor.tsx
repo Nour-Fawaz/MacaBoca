@@ -72,7 +72,8 @@ export function SegmentEditor({ segment: s, role, original, update, onReplay, on
             <Anchor
               size="xs"
               onClick={() => {
-                update({ text: s.original, start: original.start, role: original.role });
+                // no role of its own, so it follows the speaker's role again
+                update({ text: s.original, start: original.start, role: undefined });
                 setOnset(formatTime(original.start));
               }}
             >
@@ -92,9 +93,12 @@ export function SegmentEditor({ segment: s, role, original, update, onReplay, on
             Onset is out of order. {orderError}.
           </Text>
         )}
-        <Text size="xs" c="dimmed">
-          Speaker changes apply to this segment only. Use the Speakers step to change all.
-        </Text>
+        {/* only when this sentence has its own speaker */}
+        {s.role && (
+          <Anchor size="xs" w="fit-content" onClick={() => update({ role: undefined })}>
+            Reset to speaker's role{original.role ? ` (${original.role})` : ''}
+          </Anchor>
+        )}
         <Text size="xs" c="dimmed">
           Original (AI, read-only): “{s.original}” · {formatTime(original.start)} · {s.speaker} · {s.language}
           {changed && <Text span size="xs" fw={600} c="dark"> · Edited</Text>}

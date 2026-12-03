@@ -191,7 +191,7 @@ const handmade: Patient[] = [
     location: 'Hamilton, ON',
     email: 'parent.chen@example.com',
     assessments: [
-      { ...assessment('A-1005', '2026-03-12', 'Language assessment A', 'English', 18, false), media: '/media/lily-chen-A-1005.mp4' },
+      { ...assessment('A-1005', '2026-03-12', 'Language assessment A - DEMO', 'English', 18, false), media: '/media/lily-chen-A-1005.mp4' },
       assessment('A-1004', '2026-01-20', 'Language assessment B', 'Mandarin', 15, false),
       assessment('A-1003', '2025-11-03', 'Language assessment E', 'English', 14, true),
       assessment('A-1002', '2025-09-15', 'Language assessment D', 'Mandarin', 12, true),

@@ -1,12 +1,12 @@
 import { Button, Group, Menu, Stepper, Text, Tooltip } from '@mantine/core';
-import { IconCheck, IconChevronDown, IconFileText, IconPrinter } from '@tabler/icons-react';
+import { IconCheck, IconChevronDown, IconFileText, IconPrinter, IconShare2, IconTable } from '@tabler/icons-react';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '@molecules';
 import { CompleteDialog, SafaReview, SafaSelect, SafaSpeakers, SafaTranscribe } from '@organisms';
 import { toSegments, type TranscriptJson } from '../data/api';
 import { useStore } from '../data/store';
-import { downloadTxt, printPdf, transcriptText } from '../data/transcript';
+import { downloadCsv, downloadTxt, printPdf, transcriptCsv, transcriptText } from '../data/transcript';
 import { chunksFor, outOfOrder, segmentsFor, speakers as detected, type Role, type Segment } from '../data/mock';
 
 const steps = ['Select', 'Transcribe', 'Speakers', 'Review', 'Complete'];
@@ -46,6 +46,7 @@ function SafaView({ id }: { id?: string }) {
   );
   const [redo, setRedo] = useState(false);
   const [dialog, setDialog] = useState(false);
+  const [jumpTo, setJumpTo] = useState<string>(); // sentence picked with Play on the Speakers step
   const review = useRef<{ nextUnverified: () => void }>(null);
 
   // roles live on the assessment, so they can be changed later
@@ -112,7 +113,7 @@ function SafaView({ id }: { id?: string }) {
               )}
               <Menu position="bottom-end">
                 <Menu.Target>
-                  <Button variant="default" rightSection={<IconChevronDown size={14} />}>
+                  <Button variant="default" leftSection={<IconShare2 size={14} />} rightSection={<IconChevronDown size={14} />}>
                     Export
                   </Button>
                 </Menu.Target>
@@ -129,6 +130,12 @@ function SafaView({ id }: { id?: string }) {
                     onClick={() => printPdf(patient, a, transcriptText(patient, a, segments, roles))}
                   >
                     PDF
+                  </Menu.Item>
+                  <Menu.Item
+                    leftSection={<IconTable size={14} />}
+                    onClick={() => downloadCsv(patient, a, transcriptCsv(segments, roles))}
+                  >
+                    Spreadsheet (.csv)
                   </Menu.Item>
                 </Menu.Dropdown>
               </Menu>
@@ -168,7 +175,14 @@ function SafaView({ id }: { id?: string }) {
           speakers={speakerList.map((s) => ({ ...s, role: roles[s.id] }))}
           segments={segments}
           setRole={(sid, role) => setSpeakerRole(a.id, sid, role)}
-          onNext={() => setStep(3)}
+          onNext={() => {
+            setJumpTo(undefined);
+            setStep(3);
+          }}
+          onPlay={(segId) => {
+            setJumpTo(segId);
+            setStep(3);
+          }}
         />
       )}
       {step === 3 && (
@@ -179,6 +193,7 @@ function SafaView({ id }: { id?: string }) {
           setSegments={setSegments}
           speakerRoles={roles}
           originals={originals}
+          startAt={jumpTo}
           ref={review}
         />
       )}
