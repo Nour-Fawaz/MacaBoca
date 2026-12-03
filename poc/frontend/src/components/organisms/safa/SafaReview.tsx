@@ -1,9 +1,11 @@
-import { Badge, Button, Grid, Group, Paper, Progress, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Tooltip } from '@mantine/core';
+import { Badge, Box, Button, Group, Paper, ScrollArea, SegmentedControl, Select, Stack, Table, Text, Tooltip } from '@mantine/core';
 import { IconAlertTriangle, IconCheck, IconPencil } from '@tabler/icons-react';
-import { Fragment, useImperativeHandle, useMemo, useState, type Ref, type Dispatch, type SetStateAction } from 'react';
-import { formatTime, outOfOrder, type Assessment, type Chunk, type Role, type Segment } from '../../../data/mock';
-import { RecordingPlayer } from '../RecordingPlayer';
+import { Fragment, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref, type Dispatch, type SetStateAction } from 'react';
+import { formatTime, outOfOrder, roles as allRoles, type Assessment, type Chunk, type Role, type Segment } from '../../../data/mock';
+import { RecordingPlayer, type PlayerHandle } from '../RecordingPlayer';
+import { useStore } from '../../../data/store';
 import { SegmentEditor } from './SegmentEditor';
+import { SpeakerPanel } from './SpeakerPanel';
 
 type Props = {
   assessment: Assessment;
@@ -12,17 +14,36 @@ type Props = {
   setSegments: Dispatch<SetStateAction<Segment[]>>;
   speakerRoles: Record<string, Role | undefined>;
   originals: Record<string, Segment>;
+  startAt?: string; // sentence to open and play first (Play on the Speakers step)
   ref?: Ref<{ nextUnverified: () => void }>; // lets the complete dialog jump here
 };
 
-type Filter = 'review' | 'edited' | 'verified' | 'all';
+type Filter = 'review' | 'edited' | 'verified' | 'low' | 'all';
 
-export function SafaReview({ assessment: a, chunks, segments, setSegments, speakerRoles, originals, ref }: Props) {
-  const [time, setTime] = useState(chunks[0]?.start ?? 0);
+export function SafaReview({ assessment: a, chunks, segments, setSegments, speakerRoles, originals, startAt, ref }: Props) {
+  // opened from Play on the Speakers step: start on that sentence, open
+  const startSeg = segments.find((x) => x.id === startAt);
+  const [time, setTime] = useState(startSeg?.start ?? chunks[0]?.start ?? 0);
   const [filter, setFilter] = useState<Filter>('all');
   const [speaker, setSpeaker] = useState('all');
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(startSeg?.id ?? null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const player = useRef<PlayerHandle>(null);
+  const { setSpeakerRole } = useStore(); // roles are saved on the assessment
+  // roles as they were when Review opened, i.e. what was picked on the Speakers step
+  const [stepRoles] = useState(speakerRoles);
+  // merges only change the speaker id, so the originals tell us what to go back to
+  const originalSpeaker = (s: Segment) => originals[s.id]?.speaker ?? s.speaker;
+  const allIds = [...new Set([...Object.keys(stepRoles), ...Object.keys(speakerRoles)])];
+  const speakersChanged =
+    segments.some((s) => s.speaker !== originalSpeaker(s)) || allIds.some((id) => stepRoles[id] !== speakerRoles[id]);
+  const merge = (from: string, into: string) =>
+    setSegments((all) => all.map((s) => (s.speaker === from ? { ...s, speaker: into } : s)));
+  const resetSpeakers = () => {
+    setSegments((all) => all.map((s) => ({ ...s, speaker: originalSpeaker(s) })));
+    allIds.filter((id) => stepRoles[id] !== speakerRoles[id]).forEach((id) => setSpeakerRole(a.id, id, stepRoles[id]));
+  };
+  const list = useRef<HTMLDivElement>(null); // the transcript's scroll box
 
   const roleOf = (s: Segment) => s.role ?? speakerRoles[s.speaker];
   const badOrder = outOfOrder(segments);
@@ -34,6 +55,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
     review: segments.filter((s) => !s.verified).length,
     edited: segments.filter(edited).length,
     verified: segments.filter((s) => s.verified).length,
+    low: segments.filter((s) => s.lowConfidence).length,
     all: segments.length,
   };
 
@@ -42,7 +64,8 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
       (filter === 'all' ||
         (filter === 'review' && !s.verified) ||
         (filter === 'edited' && edited(s)) ||
-        (filter === 'verified' && s.verified)) &&
+        (filter === 'verified' && s.verified) ||
+        (filter === 'low' && s.lowConfidence)) &&
       (speaker === 'all' || roleOf(s) === speaker),
   );
 
@@ -63,13 +86,33 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
 
   useImperativeHandle(ref, () => ({ nextUnverified }));
 
+  // ...and play it once. the auto-scroll below brings it into view
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !startSeg) return;
+    started.current = true;
+    player.current?.playRange(startSeg.start, startSeg.end);
+  }, [startSeg]);
+
+  // keep the sentence being spoken in the middle of the transcript while playing
+  useEffect(() => {
+    const row = playing && document.getElementById(`seg-${playing}`);
+    const box = list.current;
+    if (!isPlaying || !row || !box) return;
+    const offset = row.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    box.scrollTo({ top: box.scrollTop + offset - box.clientHeight / 2, behavior: 'smooth' });
+  }, [playing, isPlaying]);
+
   const taskOf = (s: Segment) => a.questions.find((q) => `${q.num}` === s.id.split('-')[0]);
 
   return (
-    <Grid>
-      <Grid.Col span={{ base: 12, md: 4 }}>
-        <Stack style={{ position: 'sticky', top: 16 }}>
+    <Stack>
+      {/* big video on top, transcript below */}
+      <Box maw={760} w="100%" mx="auto" mb="md">
+        <Stack>
           <RecordingPlayer
+            ref={player}
+            media={a.media}
             duration={a.duration}
             time={time}
             setTime={setTime}
@@ -78,21 +121,21 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
             speed
             onPlayingChange={setIsPlaying}
           />
-          <div>
-            <Group justify="space-between" mb={4}>
-              <Text size="xs" c="dimmed">
-                Review progress
-              </Text>
-              <Text size="xs" fw={600}>
-                {counts.verified} / {counts.all} verified
-              </Text>
-            </Group>
-            <Progress value={(counts.verified / Math.max(1, counts.all)) * 100} size="sm" />
-          </div>
         </Stack>
-      </Grid.Col>
+      </Box>
 
-      <Grid.Col span={{ base: 12, md: 8 }}>
+      <SpeakerPanel
+        segments={segments}
+        roles={speakerRoles}
+        setRole={(id, role) => setSpeakerRole(a.id, id, role)}
+        onPlay={(s) => player.current?.playRange(s.start, s.end)}
+        // the merged speaker's sentences move over; sentences with their own role keep it
+        onMerge={merge}
+        changed={speakersChanged}
+        onReset={resetSpeakers}
+      />
+
+      <div>
         <Group justify="space-between" mb="md">
           <SegmentedControl
             size="xs"
@@ -104,6 +147,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
               { value: 'review', label: `To review ${counts.review}` },
               { value: 'edited', label: `Edited ${counts.edited}` },
               { value: 'verified', label: `Verified ${counts.verified}` },
+              { value: 'low', label: `Low confidence ${counts.low}` },
             ]}
           />
           <Group gap="xs">
@@ -115,7 +159,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
               allowDeselect={false}
               data={[
                 { value: 'all', label: 'Speaker: All' },
-                ...['Experimenter', 'Child', 'Parent'].map((r) => ({ value: r, label: `Speaker: ${r}` })),
+                ...allRoles.map((r) => ({ value: r, label: `Speaker: ${r}` })),
               ]}
             />
             <Button size="xs" variant="subtle" onClick={nextUnverified} disabled={counts.review === 0}>
@@ -124,7 +168,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
           </Group>
         </Group>
 
-        <ScrollArea h="calc(100vh - 230px)" offsetScrollbars type="auto">
+        <ScrollArea h={480} offsetScrollbars type="auto" viewportRef={list}>
           <Stack>
           {chunks.map((c) => {
             const inChunk = segments.filter((s) => s.chunk === c.id);
@@ -191,7 +235,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                     role={roleOf(s)}
                                     original={{ start: originals[s.id].start, role: speakerRoles[s.speaker] }}
                                     update={(patch) => update(s.id, patch)}
-                                    onReplay={() => setTime(s.start)}
+                                    onReplay={() => player.current?.playRange(s.start, s.end)}
                                     orderError={badOrder.get(s.id)}
                                     onVerify={() => {
                                       update(s.id, { verified: true });
@@ -216,7 +260,11 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                   outlineOffset: -1,
                                 }}
                               >
-                                <Table.Td w={60}>
+                                <Table.Td
+                                  w={60}
+                                  // yellow edge on lines the AI wasn't sure about
+                                  style={s.lowConfidence ? { boxShadow: 'inset 3px 0 0 var(--mantine-color-yellow-light-color)' } : undefined}
+                                >
                                   <Text size="xs" c={badOrder.has(s.id) ? 'red.7' : 'dimmed'} fw={badOrder.has(s.id) ? 600 : undefined}>
                                     {formatTime(s.start)}
                                   </Text>
@@ -229,7 +277,7 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
                                 <Table.Td>
                                   <Text size="sm">{s.text}</Text>
                                 </Table.Td>
-                                <Table.Td w={150} ta="right">
+                                <Table.Td w={190} ta="right">
                                   {badOrder.has(s.id) ? (
                                     <Tooltip label={badOrder.get(s.id)}>
                                       <Badge size="sm" variant="light" color="red" tt="none" fw={500} leftSection={<IconAlertTriangle size={12} />}>
@@ -253,8 +301,8 @@ export function SafaReview({ assessment: a, chunks, segments, setSegments, speak
           })}
           </Stack>
         </ScrollArea>
-      </Grid.Col>
-    </Grid>
+      </div>
+    </Stack>
   );
 }
 
@@ -266,13 +314,27 @@ function SegmentStatus({ segment: s, edited }: { segment: Segment; edited: boole
           <IconPencil size={14} color="var(--mantine-color-gray-6)" />
         </Tooltip>
       )}
+      {s.lowConfidence && (
+        <Tooltip label="Low confidence transcription - Review suggested">
+          {/* same yellow as the Unverified badge's text */}
+          <Badge
+            size="sm"
+            variant="outline"
+            tt="none"
+            fw={600}
+            style={{ color: 'var(--mantine-color-yellow-light-color)', borderColor: 'var(--mantine-color-yellow-light-color)' }}
+          >
+            AI: {Math.round(s.confidence * 100)}%
+          </Badge>
+        </Tooltip>
+      )}
       {s.verified ? (
         <Tooltip label="Verified">
           <IconCheck size={16} color="var(--mantine-color-cyan-7)" />
         </Tooltip>
       ) : (
         <Badge size="sm" variant="light" color="yellow" tt="none" fw={500}>
-          {s.lowConfidence ? 'Low confidence' : 'Unverified'}
+          Unverified
         </Badge>
       )}
     </Group>

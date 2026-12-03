@@ -8,9 +8,14 @@ type Props = {
   segments: Segment[];
   setRole: (id: string, role: Role) => void;
   onNext: () => void;
+  onPlay: (segmentId: string) => void; // opens Review at that sentence
 };
 
-export function SafaSpeakers({ speakers, segments, setRole, onNext }: Props) {
+export function SafaSpeakers({ speakers, segments, setRole, onNext, onPlay }: Props) {
+  // the sentence the sample came from, or the speaker's first one
+  const sampleOf = (s: Speaker) =>
+    segments.find((x) => x.speaker === s.id && x.text === s.sample) ?? segments.find((x) => x.speaker === s.id);
+
   const assigned = speakers.filter((s) => s.role).length;
 
   return (
@@ -48,7 +53,16 @@ export function SafaSpeakers({ speakers, segments, setRole, onNext }: Props) {
                 <Text size="sm">“{s.sample}”</Text>
               </Table.Td>
               <Table.Td>
-                <Button size="xs" variant="default" leftSection={<IconPlayerPlayFilled size={12} />}>
+                <Button
+                  size="xs"
+                  variant="default"
+                  leftSection={<IconPlayerPlayFilled size={12} />}
+                  disabled={!sampleOf(s)}
+                  onClick={() => {
+                    const seg = sampleOf(s);
+                    if (seg) onPlay(seg.id);
+                  }}
+                >
                   Play
                 </Button>
               </Table.Td>

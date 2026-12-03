@@ -24,13 +24,37 @@ export function transcriptText(p: Patient, a: Assessment, segments: Segment[], r
 const fileName = (p: Patient, a: Assessment, ext: string) =>
   `${p.name} ${a.name} transcript.${ext}`.replace(/\s+/g, '_');
 
-export function downloadTxt(p: Patient, a: Assessment, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
+function download(name: string, content: string, type: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = fileName(p, a, 'txt');
+  link.download = name;
   link.click();
   URL.revokeObjectURL(url);
+}
+
+export function downloadTxt(p: Patient, a: Assessment, text: string) {
+  download(fileName(p, a, 'txt'), text, 'text/plain');
+}
+
+// one row per sentence, opens in excel / sheets
+export function transcriptCsv(segments: Segment[], roles: Record<string, Role | undefined> = {}) {
+  // quote every field so commas, quotes and line breaks in the text are safe
+  const cell = (v: string | number | boolean) => `"${String(v).replace(/"/g, '""')}"`;
+  const header = ['id', 'chunk', 'start', 'end', 'speaker', 'role', 'text', 'original', 'confidence', 'verified'];
+  const rows = [...segments]
+    .sort((x, y) => x.start - y.start)
+    .map((s) =>
+      [s.id, s.chunk, s.start, s.end, s.speaker, s.role ?? roles[s.speaker] ?? '', s.text, s.original, s.confidence, s.verified]
+        .map(cell)
+        .join(','),
+    );
+  return [header.join(','), ...rows].join('\r\n');
+}
+
+export function downloadCsv(p: Patient, a: Assessment, csv: string) {
+  // the BOM tells excel the file is utf-8, so mandarin text shows up correctly
+  download(fileName(p, a, 'csv'), '\uFEFF' + csv, 'text/csv');
 }
 
 // opens a printable page; the browser's print dialog has "save as pdf"
